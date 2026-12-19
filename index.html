@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArcadeGames — Exact Lobby, Under & Over 7 & SkyMultiplier</title>
+  <title>ArcadeGames — Complete 8-Game Desktop & Mobile Lobby</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lobster&family=Rye&display=swap" rel="stylesheet" />
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -18,15 +18,18 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            script: ['Lobster', 'cursive'],
+            western: ['Rye', 'serif'],
+          },
           colors: {
             navy: {
-              950: '#0a0c16',
-              900: '#101223',
-              850: '#141522',
-              800: '#1a1b2e',
-              750: '#22243a',
-              700: '#2c2f4a',
+              950: '#080b14',
+              900: '#0f1324',
+              850: '#14172b',
+              800: '#1a1e36',
+              700: '#272c4d',
             }
           }
         }
@@ -36,37 +39,68 @@
 
   <style>
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #101223; }
-    ::-webkit-scrollbar-thumb { background: #2c2f4a; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #0f1324; }
+    ::-webkit-scrollbar-thumb { background: #2c3254; border-radius: 9999px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Mobile Preview Phone Frame */
+    /* Mobile App Preview Frame */
     .mobile-frame-active {
       max-width: 420px;
-      margin: 14px auto;
-      border: 10px solid #1e2235;
+      margin: 12px auto;
+      border: 10px solid #1e2338;
       border-radius: 40px;
-      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.1);
-      height: calc(100vh - 28px);
+      box-shadow: 0 25px 60px -12px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.1);
+      height: calc(100vh - 24px);
       min-height: 700px;
       max-height: 890px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       position: relative;
-      background: #101223;
+      background: #0f1324;
     }
 
-    /* Gold Rim Medallion for Under & Over 7 */
+    /* Common Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+
+    @keyframes diceTumble {
+      0% { transform: rotate(-10deg) scale(1); }
+      25% { transform: rotate(22deg) scale(1.08); }
+      50% { transform: rotate(-20deg) scale(0.94); }
+      75% { transform: rotate(15deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .dice-rolling { animation: diceTumble 0.36s ease-in-out infinite; }
+
+    @keyframes spinPulse {
+      0%, 100% { transform: scale(1) translateY(0); filter: brightness(1); }
+      50% { transform: scale(0.93) translateY(-4px); filter: brightness(1.3); }
+    }
+    .slot-spinning { animation: spinPulse 0.16s ease-in-out infinite; }
+
+    @keyframes gemPop {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    .gem-pop { animation: gemPop 0.28s ease-out forwards; }
+
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-pop { animation: toastPop 0.2s ease-out forwards; }
+
+    /* Under & Over 7 Gold Medallions & Glossy 3D Buttons */
     .gold-medallion {
-      background: radial-gradient(circle at 30% 30%, #1d1f30 0%, #090a12 80%);
+      background: radial-gradient(circle at 30% 30%, #1d1f30 0%, #090a12 82%);
       border: 4px solid transparent;
-      box-shadow:
-        0 0 0 2px #c8a24a,
-        0 0 18px rgba(200, 162, 74, 0.25),
-        inset 0 4px 14px rgba(0, 0, 0, 0.85);
-      background-clip: padding-box;
+      box-shadow: 0 0 0 2px #c8a24a, 0 0 18px rgba(200,162,74,0.28), inset 0 4px 14px rgba(0,0,0,0.85);
       position: relative;
     }
     .gold-medallion::before {
@@ -77,32 +111,18 @@
       background: linear-gradient(135deg, #f3d98b, #b0852a, #f9e7a9, #7c5c19);
       z-index: -1;
     }
-
-    /* Dice Roll Animation */
-    @keyframes diceTumble {
-      0% { transform: rotate(-10deg) scale(1); }
-      25% { transform: rotate(22deg) scale(1.08); }
-      50% { transform: rotate(-20deg) scale(0.94); }
-      75% { transform: rotate(15deg) scale(1.05); }
-      100% { transform: rotate(0deg) scale(1); }
-    }
-    .dice-rolling { animation: diceTumble 0.38s ease-in-out infinite; }
-
-    /* Glossy 3D Buttons for Under & Over 7 */
     .btn-glossy-blue {
       background: linear-gradient(180deg, #528bff 0%, #2d66db 55%, #1e4bb0 100%);
       border: 1px solid #75a3ff;
       box-shadow: 0 5px 0 #143680, 0 8px 16px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.45);
     }
     .btn-glossy-blue:active { transform: translateY(3px); box-shadow: 0 2px 0 #143680; }
-
     .btn-glossy-green {
       background: linear-gradient(180deg, #98e83c 0%, #6ac218 55%, #4a960d 100%);
       border: 1px solid #b8f26d;
-      box-shadow: 0 6px 0 #316906, 0 10px 20px rgba(74, 150, 13, 0.35), inset 0 1px 0 rgba(255,255,255,0.55);
+      box-shadow: 0 6px 0 #316906, 0 10px 20px rgba(74,150,13,0.35), inset 0 1px 0 rgba(255,255,255,0.55);
     }
     .btn-glossy-green:active { transform: translateY(3px); box-shadow: 0 3px 0 #316906; }
-
     .btn-gold-pill {
       background: linear-gradient(180deg, #e7c976 0%, #b5923e 100%);
       color: #161410;
@@ -111,92 +131,103 @@
     .btn-muted-pill {
       background: linear-gradient(180deg, #5a5446 0%, #3d392f 100%);
       color: #e6dcc0;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
     }
-
     .odds-card-active {
       border: 1.5px solid #e0b857 !important;
       background: linear-gradient(180deg, #272638 0%, #1d1c2b 100%) !important;
-      box-shadow: 0 0 14px rgba(224, 184, 87, 0.25);
+      box-shadow: 0 0 14px rgba(224,184,87,0.28);
     }
 
-    /* Slot spin animation */
-    @keyframes reelBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
+    /* Hexagon button for Burning Hot */
+    .hex-btn {
+      clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
     }
-    .reel-spinning { animation: reelBounce 0.14s ease-in-out infinite; }
 
-    @keyframes toastPop {
-      from { opacity: 0; transform: translateY(14px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    /* Las Vegas Magenta Pills */
+    .btn-magenta-pill {
+      background: linear-gradient(180deg, #d946ef 0%, #a21caf 55%, #701a75 100%);
+      border: 1px solid #f0abfc;
+      box-shadow: 0 3px 0 #4a044e, inset 0 1px 0 rgba(255,255,255,0.45);
     }
-    .toast-pop { animation: toastPop 0.2s ease-out forwards; }
+    .btn-magenta-pill:active { transform: translateY(2px); box-shadow: 0 1px 0 #4a044e; }
 
     /* Game card hover */
     .game-card { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
-    .game-card:hover { transform: translateY(-3px); border-color: rgba(249, 115, 22, 0.5); box-shadow: 0 14px 28px -10px rgba(0,0,0,0.7); }
+    .game-card:hover { transform: translateY(-3px); border-color: rgba(251,146,60,0.55); box-shadow: 0 14px 28px -10px rgba(0,0,0,0.75); }
   </style>
 </head>
-<body class="bg-[#090b12] text-slate-100 font-sans antialiased min-h-screen">
+<body class="bg-[#070a12] text-slate-100 font-sans antialiased min-h-screen">
 
-  <!-- OUTER WRAPPER (switches between Desktop full width & Mobile Phone Frame) -->
-  <div id="appWrapper" class="min-h-screen flex flex-col bg-[#101223] transition-all duration-300">
+  <!-- OUTER WRAPPER (Desktop full screen OR Mobile App Frame) -->
+  <div id="appWrapper" class="min-h-screen flex flex-col bg-[#0f1324] transition-all duration-300">
 
     <!-- Phone Status Bar (visible only in Mobile Preview mode) -->
-    <div id="mobileNotch" class="hidden bg-[#0a0c16] px-5 pt-2 pb-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-300 border-b border-slate-800/70 shrink-0">
-      <span>10:53</span>
+    <div id="mobileNotch" class="hidden bg-[#090c17] px-5 pt-2 pb-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-300 border-b border-slate-800/80 shrink-0">
+      <span>12:25</span>
       <div class="w-20 h-3.5 bg-slate-900 rounded-full border border-slate-800"></div>
       <div class="flex items-center gap-1.5">
         <i class="fa-solid fa-signal text-[10px]"></i>
         <i class="fa-solid fa-wifi text-[10px]"></i>
-        <span class="bg-emerald-500/20 text-emerald-400 px-1.5 rounded text-[10px] font-bold">70%</span>
+        <span class="bg-emerald-500/20 text-emerald-400 px-1.5 rounded text-[10px] font-bold">88%</span>
       </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- VIEW 1: 1xGAMES-STYLE DARK LOBBY                                    -->
+    <!-- SCREEN 0: ARCADEGAMES DARK LOBBY                                    -->
     <!-- =================================================================== -->
     <div id="screenLobby" class="flex-1 flex flex-col min-h-0">
       <!-- Top Header -->
-      <header class="sticky top-0 z-30 bg-[#101223]/95 backdrop-blur-md border-b border-slate-800/90 px-3 sm:px-5 py-3 shrink-0">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          <!-- Logo -->
+      <header class="sticky top-0 z-30 bg-[#0f1324]/95 backdrop-blur-md border-b border-slate-800 px-3 sm:px-5 py-2.5 shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <!-- Brand -->
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-rose-600 flex items-center justify-center shadow-lg shadow-orange-500/25 shrink-0">
               <i class="fa-solid fa-gamepad text-white text-base"></i>
             </div>
             <div class="leading-tight">
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">1x<span class="text-orange-400">Arcade</span></h1>
-              <p class="text-[10px] text-slate-400 font-medium hidden sm:block">Demo Lobby • Exact Replicas</p>
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Arcade<span class="text-orange-400">Games</span></h1>
+              <p class="text-[10px] text-slate-400 font-medium hidden sm:block">All 8 Exact Playable Demos</p>
             </div>
           </div>
 
           <!-- Desktop Nav -->
-          <nav id="desktopNav" class="hidden lg:flex items-center gap-1 bg-[#171a2f] p-1 rounded-xl border border-slate-700/60">
-            <button data-nav="all" class="nav-btn-desktop px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white shadow flex items-center gap-1.5">
+          <nav id="desktopNav" class="hidden lg:flex items-center gap-1 bg-[#161a30] p-1 rounded-xl border border-slate-700/60">
+            <button data-nav="all" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white shadow flex items-center gap-1.5">
               <i class="fa-solid fa-dice"></i> All games
             </button>
-            <button data-nav="bonuses" class="nav-btn-desktop px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white flex items-center gap-1.5">
+            <button data-nav="bonuses" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white flex items-center gap-1.5">
               <i class="fa-solid fa-gift text-amber-400"></i> Bonuses
             </button>
-            <button data-nav="cashback" class="nav-btn-desktop px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white flex items-center gap-1.5">
+            <button data-nav="cashback" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white flex items-center gap-1.5">
               <i class="fa-solid fa-rotate-left text-emerald-400"></i> Cashback
             </button>
-            <button data-nav="favorites" class="nav-btn-desktop px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white flex items-center gap-1.5">
+            <button data-nav="favorites" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white flex items-center gap-1.5">
               <i class="fa-solid fa-star text-yellow-400"></i> Favorites
               <span id="desktopFavCount" class="ml-0.5 bg-slate-700 text-slate-200 text-[10px] px-1.5 rounded-full">2</span>
             </button>
           </nav>
 
-          <!-- Desktop / Mobile Preview Toggle -->
-          <div class="flex items-center bg-[#171a2f] border border-slate-700/80 rounded-xl p-0.5">
-            <button id="toggleDesktopBtn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-blue-600 text-white flex items-center gap-1">
-              <i class="fa-solid fa-desktop"></i><span class="hidden sm:inline">Desktop</span>
-            </button>
-            <button id="toggleMobileBtn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white flex items-center gap-1">
-              <i class="fa-solid fa-mobile-screen-button"></i><span class="hidden sm:inline">Mobile</span>
-            </button>
+          <!-- Balances & Desktop/Mobile Toggle -->
+          <div class="flex items-center gap-2">
+            <!-- USD Demo Balance -->
+            <div class="hidden sm:flex items-center gap-1.5 bg-[#161a30] border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs">
+              <span class="font-bold text-emerald-400 tabular-nums" id="headerUsdBal">$1,000.00</span>
+              <button id="headerResetUsd" title="Reset USD" class="w-5 h-5 rounded bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 flex items-center justify-center text-[9px]"><i class="fa-solid fa-rotate-right"></i></button>
+            </div>
+            <!-- KHR Demo Balance -->
+            <div class="hidden md:flex items-center gap-1.5 bg-[#161a30] border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs">
+              <span class="font-bold text-amber-300 tabular-nums" id="headerKhrBal">50,000 KHR</span>
+              <button id="headerResetKhr" title="Reset KHR" class="w-5 h-5 rounded bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 flex items-center justify-center text-[9px]"><i class="fa-solid fa-rotate-right"></i></button>
+            </div>
+            <!-- View Toggle -->
+            <div class="flex items-center bg-[#161a30] border border-slate-700/80 rounded-xl p-0.5">
+              <button id="toggleDesktopBtn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-blue-600 text-white flex items-center gap-1">
+                <i class="fa-solid fa-desktop"></i><span class="hidden sm:inline">Desktop</span>
+              </button>
+              <button id="toggleMobileBtn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white flex items-center gap-1">
+                <i class="fa-solid fa-mobile-screen-button"></i><span class="hidden sm:inline">Mobile</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -204,306 +235,501 @@
       <!-- Main Lobby Scroll Area -->
       <main class="flex-1 overflow-y-auto px-3 sm:px-5 py-4 pb-24 lg:pb-10">
         <div class="max-w-7xl mx-auto space-y-4">
-
-          <!-- Category Pills Row -->
-          <div id="lobbyCategoryRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-            <button id="resetFilterBtn" class="shrink-0 w-9 h-9 rounded-full bg-[#1a1d33] border border-slate-700 text-blue-400 flex items-center justify-center hover:bg-slate-700 transition">
-              <i class="fa-solid fa-sliders text-xs"></i>
-            </button>
+          <!-- Category Tabs -->
+          <div id="lobbyCatRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             <button data-cat="All" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-blue-600 text-white shadow">All</button>
-            <button data-cat="For you" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#1a1d33] text-slate-300 border border-slate-700/80 hover:text-white">For you</button>
-            <button data-cat="Best" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#1a1d33] text-slate-300 border border-slate-700/80 hover:text-white">Best</button>
-            <button data-cat="Lotteries" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#1a1d33] text-slate-300 border border-slate-700/80 hover:text-white">Lotteries</button>
-            <button data-cat="Favorites" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#1a1d33] text-slate-300 border border-slate-700/80 hover:text-white flex items-center gap-1.5">
-              <i class="fa-solid fa-star text-yellow-400 text-[10px]"></i> Favorites
-            </button>
+            <button data-cat="For you" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#161a30] text-slate-300 border border-slate-700/80 hover:text-white">For you</button>
+            <button data-cat="Best" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#161a30] text-slate-300 border border-slate-700/80 hover:text-white">Best</button>
+            <button data-cat="Lotteries" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#161a30] text-slate-300 border border-slate-700/80 hover:text-white">Lotteries</button>
           </div>
 
           <!-- Games Grid -->
-          <div id="lobbyGamesSection" class="space-y-3">
+          <div id="lobbyGamesSec" class="space-y-3">
             <div class="flex items-center justify-between">
-              <h2 id="lobbyHeading" class="text-sm sm:text-base font-extrabold text-white">All Games</h2>
-              <span class="text-[11px] text-slate-400">Tap <strong class="text-orange-400">Crash</strong> or <strong class="text-amber-300">Under and Over 7</strong> for exact replicas</span>
+              <h2 id="lobbyHeading" class="text-sm sm:text-base font-extrabold text-white">All Games (8)</h2>
+              <span class="text-[11px] text-slate-400">Free-to-play virtual demo coins only</span>
             </div>
             <div id="gameGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
           </div>
 
           <!-- Bonuses Section -->
-          <div id="lobbyBonusesSection" class="hidden space-y-4">
-            <h2 class="text-base font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-gift text-amber-400"></i> Demo Bonuses</h2>
+          <div id="lobbyBonusesSec" class="hidden space-y-4">
+            <h2 class="text-base font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-gift text-amber-400"></i> Virtual Demo Bonuses</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="bg-[#171a2f] border border-slate-700/80 rounded-2xl p-5 space-y-3">
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Under &amp; Over 7 Bonus</span>
-                <h3 class="text-lg font-black text-white">+25,000 KHR Demo Coins</h3>
-                <button id="claimKhrBonusBtn" class="w-full py-2.5 rounded-xl btn-gold-pill font-extrabold text-xs transition">Claim +25,000 KHR</button>
-              </div>
-              <div class="bg-[#171a2f] border border-slate-700/80 rounded-2xl p-5 space-y-3">
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">SkyMultiplier Bonus</span>
+              <div class="bg-[#161a30] border border-slate-700/80 rounded-2xl p-5 space-y-3">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">USD Games Boost</span>
                 <h3 class="text-lg font-black text-white">+$500.00 Demo USD</h3>
-                <button id="claimUsdBonusBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-extrabold text-xs transition">Claim +$500.00</button>
+                <button id="claimUsdBonus" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-black text-xs transition">Claim +$500.00</button>
+              </div>
+              <div class="bg-[#161a30] border border-slate-700/80 rounded-2xl p-5 space-y-3">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Under &amp; Over 7 Boost</span>
+                <h3 class="text-lg font-black text-white">+25,000 KHR Demo</h3>
+                <button id="claimKhrBonus" class="w-full py-2.5 rounded-xl btn-gold-pill font-black text-xs transition">Claim +25,000 KHR</button>
               </div>
             </div>
           </div>
 
           <!-- Cashback Section -->
-          <div id="lobbyCashbackSection" class="hidden space-y-4">
-            <h2 class="text-base font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-rotate-left text-emerald-400"></i> Cashback Meter (Demo)</h2>
-            <div class="bg-[#171a2f] border border-slate-700/80 rounded-2xl p-5 space-y-4">
+          <div id="lobbyCashbackSec" class="hidden space-y-4">
+            <h2 class="text-base font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-rotate-left text-emerald-400"></i> Cashback Progress (Demo)</h2>
+            <div class="bg-[#161a30] border border-slate-700/80 rounded-2xl p-5 space-y-4">
               <div class="flex items-center justify-between">
                 <div>
-                  <p class="text-xs text-slate-400">Current Tier: <strong class="text-emerald-400">Silver (5%)</strong></p>
-                  <p class="text-2xl font-black text-white mt-0.5">Demo Rewards Active</p>
+                  <p class="text-xs text-slate-400">Tier: <strong class="text-emerald-400">Silver (5%)</strong></p>
+                  <p class="text-2xl font-black text-white mt-0.5">Active Demo Rewards</p>
                 </div>
-                <i class="fa-solid fa-shield-halved text-3xl text-emerald-400/80"></i>
+                <i class="fa-solid fa-shield-halved text-3xl text-emerald-400"></i>
               </div>
-              <div class="w-full h-3 bg-[#101223] rounded-full overflow-hidden border border-slate-700">
-                <div class="h-full w-2/3 bg-gradient-to-r from-blue-500 to-emerald-400"></div>
+              <div class="w-full h-3 bg-[#0f1324] rounded-full overflow-hidden border border-slate-700">
+                <div class="h-full w-3/4 bg-gradient-to-r from-blue-500 to-emerald-400"></div>
               </div>
-              <p class="text-xs text-slate-400">Play any demo game in the lobby. All coins are virtual and can be reset anytime.</p>
+              <p class="text-xs text-slate-400">All games in this lobby are 100% virtual demo experiences for UI/UX demonstration.</p>
             </div>
           </div>
-
         </div>
       </main>
 
-      <!-- Bottom Nav (Mobile / Frame) -->
-      <nav id="bottomNav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#101223]/95 backdrop-blur-md border-t border-slate-800 px-2 py-2 flex items-center justify-around">
-        <button data-nav="all" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-blue-400 font-bold text-[10px]">
-          <i class="fa-solid fa-dice text-base"></i><span>All games</span>
-        </button>
-        <button data-nav="bonuses" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-slate-400 font-semibold text-[10px]">
-          <i class="fa-solid fa-gift text-base"></i><span>Bonuses</span>
-        </button>
-        <button data-nav="cashback" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-slate-400 font-semibold text-[10px]">
-          <i class="fa-solid fa-rotate-left text-base"></i><span>Cashback</span>
-        </button>
-        <button data-nav="favorites" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-slate-400 font-semibold text-[10px]">
-          <i class="fa-solid fa-star text-base"></i><span>Favorites</span>
-        </button>
+      <!-- Bottom Navigation -->
+      <nav id="bottomNav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#0f1324]/95 backdrop-blur-md border-t border-slate-800 px-2 py-2 flex items-center justify-around">
+        <button data-nav="all" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-blue-400 font-bold text-[10px]"><i class="fa-solid fa-dice text-base"></i><span>All games</span></button>
+        <button data-nav="bonuses" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-slate-400 font-semibold text-[10px]"><i class="fa-solid fa-gift text-base"></i><span>Bonuses</span></button>
+        <button data-nav="cashback" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-slate-400 font-semibold text-[10px]"><i class="fa-solid fa-rotate-left text-base"></i><span>Cashback</span></button>
+        <button data-nav="favorites" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-slate-400 font-semibold text-[10px]"><i class="fa-solid fa-star text-base"></i><span>Favorites</span></button>
       </nav>
     </div>
 
     <!-- =================================================================== -->
-    <!-- VIEW 2: EXACT UNDER AND OVER 7 (Matches screenshot image_853943.jpg)-->
+    <!-- GAME 1: SANTA'S GIFT RIDE                                           -->
     <!-- =================================================================== -->
-    <div id="screenUnderOver" class="hidden flex-1 flex flex-col bg-[#141522] overflow-y-auto">
-      <div class="max-w-md w-full mx-auto flex-1 flex flex-col justify-between p-3 sm:p-4 gap-4 min-h-full">
-
-        <!-- Top Bar -->
-        <div class="flex items-center justify-between gap-2 pt-1">
+    <div id="screenSanta" class="hidden flex-1 flex flex-col overflow-y-auto relative" style="background: radial-gradient(circle at 30% 15%, #0f4c64 0%, #102a71 38%, #0a1438 100%);">
+      <div class="max-w-md w-full mx-auto flex-1 flex flex-col justify-between p-4 gap-3 relative z-10 min-h-full">
+        <!-- Top Row Icons -->
+        <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <button data-back-lobby class="w-9 h-9 rounded-lg bg-[#23253a] border border-slate-700 text-slate-200 hover:text-white flex items-center justify-center transition" title="Back to Lobby">
-              <i class="fa-solid fa-arrow-left text-sm"></i>
-            </button>
-            <button id="diceHelpBtn" class="w-9 h-9 rounded-lg bg-gradient-to-b from-[#e9c86b] to-[#b88f2d] text-[#1a1813] font-black text-lg flex items-center justify-center shadow-md border border-[#f6e29c]" title="Game Rules">
-              ?
-            </button>
+            <button data-back-lobby class="w-9 h-9 rounded-full bg-white/15 backdrop-blur border border-white/25 text-white flex items-center justify-center hover:bg-white/25"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+            <div class="w-10 h-10 rounded-full bg-sky-200/20 border-2 border-white/50 flex items-center justify-center text-xl shadow-lg" title="Event Timer">⏰</div>
+            <div class="relative w-10 h-10 rounded-full bg-sky-200/20 border-2 border-white/50 flex items-center justify-center text-xl shadow-lg" title="Snow Globe">
+              🔮<span id="santaGlobeCount" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] font-black flex items-center justify-center border border-white">0</span>
+            </div>
           </div>
-          <div class="flex-1 text-center bg-[#1c1e30] border border-slate-700/70 rounded-lg py-2 px-3">
-            <span class="text-xs sm:text-sm font-bold text-slate-100">Select your odds</span>
+          <div class="flex items-center gap-2">
+            <button id="santaInfoBtn" class="w-10 h-10 rounded-full bg-gradient-to-b from-rose-500 to-red-700 border-2 border-amber-300 text-white font-black text-base shadow-lg flex items-center justify-center" title="Info">i</button>
+            <div class="bg-white/95 text-rose-700 px-2.5 py-1 rounded-lg border-2 border-rose-500 shadow flex flex-col items-center leading-none">
+              <span class="text-[8px] font-black uppercase tracking-wider">Games</span>
+              <span class="text-xs font-black flex items-center gap-1"><i class="fa-solid fa-plane text-[10px]"></i><span id="santaTickets">1</span></span>
+            </div>
           </div>
-          <button id="diceMuteBtn" class="w-9 h-9 rounded-lg bg-[#23253a] border border-amber-500/40 text-amber-300 flex items-center justify-center transition" title="Toggle Sound">
-            <i class="fa-solid fa-volume-high text-sm"></i>
+        </div>
+
+        <!-- Headline -->
+        <div class="text-center pt-1">
+          <h2 class="text-xl sm:text-2xl font-black text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">Fly with Santa and win prizes!</h2>
+        </div>
+
+        <!-- Red Christmas Rocket -->
+        <div class="flex flex-col items-center justify-center py-4">
+          <div id="santaRocket" class="animate-float relative flex flex-col items-center select-none">
+            <div class="text-7xl sm:text-8xl drop-shadow-[0_14px_24px_rgba(249,115,22,0.45)] rotate-45">🚀</div>
+            <div class="absolute -top-2 bg-rose-600 border-2 border-amber-300 px-3 py-0.5 rounded-full text-[10px] font-black text-white shadow">🎅 MERRY XMAS</div>
+          </div>
+        </div>
+
+        <!-- Glossy Green TAKE PART Button -->
+        <div class="flex justify-center">
+          <button id="santaTakePartBtn" class="relative px-10 py-3.5 rounded-full bg-gradient-to-b from-emerald-400 via-green-500 to-green-700 border-4 border-amber-300 text-white font-black text-base tracking-wider shadow-[0_8px_25px_rgba(34,197,94,0.45)] hover:scale-105 active:scale-95 transition">
+            ❄️ TAKE PART 🎁
           </button>
         </div>
 
-        <!-- Center Two Gold-Rimmed Dice Medallions -->
-        <div class="flex items-center justify-center gap-5 sm:gap-7 py-6">
-          <div class="gold-medallion w-32 h-32 sm:w-36 sm:h-36 rounded-full flex items-center justify-center">
-            <div id="uoDie1" class="transition-transform duration-200"></div>
+        <!-- Prize Result Banner -->
+        <div id="santaResultText" class="text-center text-xs font-bold text-amber-200 min-h-[20px]">Tap TAKE PART to open Santa's prize sack!</div>
+
+        <!-- Blue Gift Sack full of Tech Prizes -->
+        <div class="relative rounded-t-3xl bg-gradient-to-b from-blue-600/80 to-indigo-950/95 border-t-4 border-amber-300/80 p-4 text-center shadow-2xl">
+          <div class="flex items-center justify-center gap-3 text-2xl sm:text-3xl -mt-7 mb-2 drop-shadow-lg">
+            <span>📱</span><span>🎮</span><span>🎧</span><span>💻</span><span>⌚</span><span>🎁</span>
           </div>
-          <div class="gold-medallion w-32 h-32 sm:w-36 sm:h-36 rounded-full flex items-center justify-center">
-            <div id="uoDie2" class="transition-transform duration-200"></div>
-          </div>
+          <div class="inline-block bg-white/15 backdrop-blur px-4 py-1 rounded-full text-xs font-black tracking-widest text-white border border-white/25">1X GIFT SACK</div>
         </div>
-
-        <!-- Status Feedback Text -->
-        <div id="uoResultBanner" class="text-center text-xs font-bold text-slate-300 min-h-[20px]">
-          Choose Over 7, Equal 7, or Under 7 and press Play
-        </div>
-
-        <!-- Controls Stack -->
-        <div class="space-y-3 pb-2">
-          <!-- Odds Selection Row -->
-          <div class="grid grid-cols-3 gap-2">
-            <button data-odds="over" class="uo-odds-card rounded-xl bg-[#1e2032] border border-slate-600/60 p-2.5 text-left transition flex flex-col gap-1.5">
-              <span class="text-[11px] font-bold italic text-slate-200">Over 7</span>
-              <div class="flex items-center gap-1.5">
-                <span class="w-3.5 h-3.5 rounded-full border-2 border-[#d4af37] inline-block shrink-0 odds-radio"></span>
-                <span class="text-sm font-extrabold text-white">x 2.3</span>
-              </div>
-            </button>
-            <button data-odds="equal" class="uo-odds-card rounded-xl bg-[#1e2032] border border-slate-600/60 p-2.5 text-left transition flex flex-col gap-1.5">
-              <span class="text-[11px] font-bold italic text-slate-200">Equal 7</span>
-              <div class="flex items-center gap-1.5">
-                <span class="w-3.5 h-3.5 rounded-full border-2 border-[#d4af37] inline-block shrink-0 odds-radio"></span>
-                <span class="text-sm font-extrabold text-white">x 5.8</span>
-              </div>
-            </button>
-            <button data-odds="under" class="uo-odds-card odds-card-active rounded-xl bg-[#1e2032] border border-slate-600/60 p-2.5 text-left transition flex flex-col gap-1.5">
-              <span class="text-[11px] font-bold italic text-slate-200">Under 7</span>
-              <div class="flex items-center gap-1.5">
-                <span class="w-3.5 h-3.5 rounded-full border-2 border-[#d4af37] inline-block shrink-0 odds-radio"></span>
-                <span class="text-sm font-extrabold text-white">x 2.3</span>
-              </div>
-            </button>
-          </div>
-
-          <!-- Quick Bet Row (MIN / X2 / X/2 / MAX) -->
-          <div class="grid grid-cols-4 gap-2">
-            <button data-qbet="min" class="uo-qbet py-2 rounded-lg btn-muted-pill text-xs font-extrabold tracking-wide transition">MIN</button>
-            <button data-qbet="x2" class="uo-qbet py-2 rounded-lg btn-gold-pill text-xs font-extrabold tracking-wide transition">X2</button>
-            <button data-qbet="half" class="uo-qbet py-2 rounded-lg btn-muted-pill text-xs font-extrabold tracking-wide transition">X/2</button>
-            <button data-qbet="max" class="uo-qbet py-2 rounded-lg btn-gold-pill text-xs font-extrabold tracking-wide transition">MAX</button>
-          </div>
-
-          <!-- Stake & Balance Row -->
-          <div class="flex items-center justify-between gap-2.5 pt-1">
-            <div class="flex-1 bg-[#0e0f1a] border border-[#b5923e] rounded-xl px-3 py-2.5 flex items-center justify-end gap-1.5 shadow-inner">
-              <input id="uoStakeInput" type="number" min="100" step="100" value="1000" class="w-24 bg-transparent text-right text-sm font-extrabold text-white outline-none tabular-nums" />
-              <span class="text-xs font-bold text-slate-300">KHR</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <div class="text-left leading-tight">
-                <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">BALANCE</div>
-                <div id="uoBalanceText" class="text-xs sm:text-sm font-black text-[#e6c465] tabular-nums">50,000 KHR</div>
-              </div>
-              <button id="uoResetBtn" class="px-2.5 py-1 rounded-lg bg-[#25283d] hover:bg-slate-600 text-[10px] font-bold text-slate-200 border border-slate-600 transition">Reset</button>
-            </div>
-          </div>
-
-          <!-- Bottom 3 Glossy Action Buttons -->
-          <div class="flex items-center justify-center gap-3 pt-2">
-            <button id="uoPresetBtn" class="btn-glossy-blue w-20 h-16 rounded-2xl text-white flex items-center justify-center text-2xl transition" title="Quick Stake Cycle">
-              <i class="fa-solid fa-coins"></i>
-            </button>
-            <button id="uoPlayBtn" class="btn-glossy-green w-28 h-18 py-4 rounded-2xl text-white flex items-center justify-center text-3xl transition" title="Roll Dice">
-              <i class="fa-solid fa-play ml-1"></i>
-            </button>
-            <button id="uoRepeatBtn" class="btn-glossy-blue w-20 h-16 rounded-2xl text-white flex items-center justify-center text-2xl transition" title="Re-bet Last">
-              <i class="fa-solid fa-rotate-right"></i>
-            </button>
-          </div>
-        </div>
-
       </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- VIEW 3: EXACT SKYMULTIPLIER / CRASH (Matches image_853c46.jpg)      -->
+    <!-- GAME 2: CRASH (SKYMULTIPLIER)                                       -->
     <!-- =================================================================== -->
     <div id="screenCrash" class="hidden flex-1 flex flex-col bg-[#101223] overflow-y-auto">
       <div class="max-w-5xl w-full mx-auto flex-1 flex flex-col p-3 sm:p-5 gap-3">
-
-        <!-- Top Header Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#14172b] border border-slate-800/80 rounded-2xl px-3.5 py-2.5">
+        <!-- Top Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#14172b] border border-slate-800 rounded-2xl px-3.5 py-2.5">
           <div class="flex items-center gap-2.5">
-            <button data-back-lobby class="w-8 h-8 rounded-lg bg-[#20243d] hover:bg-slate-700 text-slate-300 flex items-center justify-center transition" title="Back to Lobby">
-              <i class="fa-solid fa-arrow-left text-xs"></i>
-            </button>
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-rose-500 flex items-center justify-center text-white shadow">
-              <i class="fa-solid fa-plane text-sm -rotate-45"></i>
-            </div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-sm sm:text-base font-black tracking-tight text-white"><span class="text-orange-400">SKY</span>MULTIPLIER</span>
-              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">DEMO MODE</span>
-            </div>
+            <button data-back-lobby class="w-8 h-8 rounded-lg bg-[#20243d] hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-rose-500 flex items-center justify-center text-white"><i class="fa-solid fa-plane text-sm -rotate-45"></i></div>
+            <span class="text-sm sm:text-base font-black text-white"><span class="text-orange-400">SKY</span>MULTIPLIER</span>
+            <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">DEMO MODE</span>
           </div>
-
           <div class="flex items-center gap-2">
-            <div class="flex items-center gap-2 bg-[#101223] border border-slate-700/70 rounded-xl px-3 py-1.5">
-              <span class="text-[11px] text-slate-400 font-medium">Balance:</span>
+            <div class="flex items-center gap-2 bg-[#0f1222] border border-slate-700 rounded-xl px-3 py-1.5">
+              <span class="text-[11px] text-slate-400">Balance:</span>
               <span id="skyBalanceText" class="text-xs sm:text-sm font-black text-emerald-400 tabular-nums">$1,000.00</span>
-              <button id="skyResetBtn" class="px-2 py-0.5 rounded bg-[#232742] hover:bg-slate-600 text-[10px] font-bold text-slate-200 transition">Reset</button>
+              <button id="skyResetBtn" class="px-2 py-0.5 rounded bg-[#232742] hover:bg-slate-600 text-[10px] font-bold text-slate-200">Reset</button>
             </div>
-            <button id="skyMuteBtn" class="w-8 h-8 rounded-lg bg-[#20243d] hover:bg-slate-700 text-slate-300 flex items-center justify-center transition" title="Toggle Sound">
-              <i class="fa-solid fa-volume-xmark text-xs"></i>
-            </button>
           </div>
         </div>
-
-        <!-- T&C and HISTORY Buttons Row -->
+        <!-- T&C / HISTORY -->
         <div class="grid grid-cols-2 gap-3">
-          <button id="skyTcBtn" class="py-3 rounded-xl bg-[#14172b] border border-orange-500/80 hover:bg-orange-500/10 text-orange-400 font-extrabold text-xs sm:text-sm tracking-wide transition">
-            T&amp;C
-          </button>
-          <button id="skyHistoryBtn" class="py-3 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-orange-500/20 transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-clock-rotate-left"></i> HISTORY
-          </button>
+          <button id="skyTcBtn" class="py-2.5 rounded-xl bg-[#14172b] border border-orange-500/80 text-orange-400 font-extrabold text-xs tracking-wide">T&amp;C</button>
+          <button id="skyHistoryBtn" class="py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-extrabold text-xs tracking-wide flex items-center justify-center gap-1.5"><i class="fa-solid fa-clock-rotate-left"></i> HISTORY</button>
         </div>
-
-        <!-- Recent Multipliers Strip -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-          <span class="text-[11px] font-bold uppercase text-indigo-300 shrink-0 mr-1">RECENT:</span>
+        <!-- Recent Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] font-bold uppercase text-indigo-300 shrink-0">RECENT:</span>
           <div id="skyRecentStrip" class="flex items-center gap-1.5"></div>
         </div>
-
-        <!-- Main Flight Canvas Area -->
-        <div class="relative rounded-2xl bg-[#13162b] border border-slate-700/70 overflow-hidden h-[300px] sm:h-[360px] shadow-2xl">
+        <!-- Canvas -->
+        <div class="relative rounded-2xl bg-[#13162b] border border-slate-700/70 overflow-hidden h-[290px] sm:h-[350px] shadow-2xl">
           <canvas id="skyCanvas" class="w-full h-full block"></canvas>
-
-          <!-- Top-Left Status Pill -->
-          <div id="skyStatusPill" class="absolute top-3 left-3 flex items-center gap-2 px-3 py-1 rounded-full bg-[#101223]/90 border border-slate-600/80 text-[10px] font-bold tracking-wider uppercase text-slate-200 backdrop-blur-sm">
+          <div class="absolute top-3 left-3 flex items-center gap-2 px-3 py-1 rounded-full bg-[#101223]/90 border border-slate-600 text-[10px] font-bold uppercase text-slate-200">
             <span id="skyStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="skyStatusText">WAITING</span>
+            <span id="skyStatusText">IN FLIGHT</span>
           </div>
-
-          <!-- Large Bottom-Right Multiplier Display -->
-          <div id="skyMultiplierDisplay" class="absolute bottom-4 right-5 text-4xl sm:text-6xl font-black text-white tabular-nums tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
-            1.00x
-          </div>
+          <div id="skyMultiplierDisplay" class="absolute bottom-4 right-5 text-4xl sm:text-6xl font-black text-white tabular-nums drop-shadow-lg">1.00x</div>
         </div>
-
-        <!-- Bottom Control Panel -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-[#14172b] border border-slate-800 rounded-2xl p-3.5 sm:p-4 items-center">
-          <!-- Left: Bet Amount & Auto Cash-Out -->
-          <div class="md:col-span-7 space-y-2.5">
+        <!-- Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-[#14172b] border border-slate-800 rounded-2xl p-3.5 items-center">
+          <div class="md:col-span-7 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-bold uppercase tracking-wider text-slate-400">BET AMOUNT ($)</span>
+              <span class="font-bold uppercase text-slate-400">BET AMOUNT ($)</span>
               <div class="flex items-center gap-2">
                 <span class="text-slate-300 font-semibold">Auto Cash-Out</span>
                 <label class="relative inline-flex items-center cursor-pointer">
                   <input id="skyAutoToggle" type="checkbox" class="sr-only peer" />
-                  <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:bg-orange-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+                  <div class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:bg-orange-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
                 </label>
-                <div class="flex items-center bg-[#0d0f1d] border border-slate-700 rounded-lg px-2 py-1">
-                  <input id="skyAutoInput" type="number" step="0.1" min="1.1" value="2.00" class="w-12 bg-transparent text-right text-xs font-bold text-white outline-none tabular-nums" />
+                <div class="flex items-center bg-[#0d0f1d] border border-slate-700 rounded-lg px-2 py-0.5">
+                  <input id="skyAutoInput" type="number" step="0.1" min="1.1" value="2.00" class="w-12 bg-transparent text-right text-xs font-bold text-white outline-none" />
                   <span class="text-slate-400 ml-1 font-bold">x</span>
                 </div>
               </div>
             </div>
-
-            <div class="flex items-center bg-[#0d0f1d] border border-slate-700/90 rounded-xl overflow-hidden">
-              <button id="skyBetMinus" class="px-4 py-3 text-slate-300 hover:bg-slate-800 font-black text-base transition">-</button>
+            <div class="flex items-center bg-[#0d0f1d] border border-slate-700 rounded-xl overflow-hidden">
+              <button id="skyBetMinus" class="px-4 py-2.5 text-slate-300 hover:bg-slate-800 font-black text-base">-</button>
               <div class="flex-1 flex items-center justify-center gap-1">
-                <span class="text-indigo-400 font-bold text-sm">$</span>
+                <span class="text-indigo-400 font-bold">$</span>
                 <input id="skyBetInput" type="number" min="1" step="1" value="10.00" class="w-24 bg-transparent text-center text-base font-black text-white outline-none tabular-nums" />
               </div>
-              <button id="skyBetPlus" class="px-4 py-3 text-slate-300 hover:bg-slate-800 font-black text-base transition">+</button>
+              <button id="skyBetPlus" class="px-4 py-2.5 text-slate-300 hover:bg-slate-800 font-black text-base">+</button>
             </div>
           </div>
-
-          <!-- Right: Main Action Button -->
           <div class="md:col-span-5">
-            <button id="skyActionBtn" class="w-full py-4 sm:py-5 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 hover:from-emerald-300 hover:to-emerald-500 text-white font-black text-sm sm:text-base tracking-wide shadow-lg shadow-emerald-600/25 transition uppercase">
-              BET NEXT ROUND
+            <button id="skyActionBtn" class="w-full py-4 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-black text-sm sm:text-base tracking-wide shadow-lg uppercase">BET NEXT ROUND</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- GAME 3: UNDER AND OVER 7                                            -->
+    <!-- =================================================================== -->
+    <div id="screenUnderOver" class="hidden flex-1 flex flex-col bg-[#141522] overflow-y-auto">
+      <div class="max-w-md w-full mx-auto flex-1 flex flex-col justify-between p-4 gap-4 min-h-full">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button data-back-lobby class="w-9 h-9 rounded-lg bg-[#23253a] border border-slate-700 text-slate-200 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+            <button id="uoHelpBtn" class="w-9 h-9 rounded-lg bg-gradient-to-b from-[#e9c86b] to-[#b88f2d] text-[#1a1813] font-black text-lg flex items-center justify-center border border-[#f6e29c]">?</button>
+          </div>
+          <div class="flex-1 text-center bg-[#1c1e30] border border-slate-700/70 rounded-lg py-2 px-3 text-xs font-bold">Select your odds</div>
+          <button class="w-9 h-9 rounded-lg bg-[#23253a] border border-amber-500/40 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-volume-high text-sm"></i></button>
+        </div>
+
+        <div class="flex items-center justify-center gap-6 py-5">
+          <div class="gold-medallion w-32 h-32 rounded-full flex items-center justify-center"><div id="uoDie1"></div></div>
+          <div class="gold-medallion w-32 h-32 rounded-full flex items-center justify-center"><div id="uoDie2"></div></div>
+        </div>
+
+        <div id="uoResultBanner" class="text-center text-xs font-bold text-slate-300 min-h-[20px]">Choose odds and press Play</div>
+
+        <div class="space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <button data-odds="over" class="uo-odds-card rounded-xl bg-[#1e2032] border border-slate-600/60 p-2.5 text-left flex flex-col gap-1">
+              <span class="text-[11px] font-bold italic text-slate-200">Over 7</span>
+              <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full border-2 border-[#d4af37] odds-radio"></span><span class="text-sm font-extrabold">x 2.3</span></div>
             </button>
+            <button data-odds="equal" class="uo-odds-card rounded-xl bg-[#1e2032] border border-slate-600/60 p-2.5 text-left flex flex-col gap-1">
+              <span class="text-[11px] font-bold italic text-slate-200">Equal 7</span>
+              <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full border-2 border-[#d4af37] odds-radio"></span><span class="text-sm font-extrabold">x 5.8</span></div>
+            </button>
+            <button data-odds="under" class="uo-odds-card odds-card-active rounded-xl bg-[#1e2032] border border-slate-600/60 p-2.5 text-left flex flex-col gap-1">
+              <span class="text-[11px] font-bold italic text-slate-200">Under 7</span>
+              <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full border-2 border-[#d4af37] odds-radio"></span><span class="text-sm font-extrabold">x 2.3</span></div>
+            </button>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button data-qbet="min" class="uo-qbet py-2 rounded-lg btn-muted-pill text-xs font-extrabold">MIN</button>
+            <button data-qbet="x2" class="uo-qbet py-2 rounded-lg btn-gold-pill text-xs font-extrabold">X2</button>
+            <button data-qbet="half" class="uo-qbet py-2 rounded-lg btn-muted-pill text-xs font-extrabold">X/2</button>
+            <button data-qbet="max" class="uo-qbet py-2 rounded-lg btn-gold-pill text-xs font-extrabold">MAX</button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex-1 bg-[#0e0f1a] border border-[#b5923e] rounded-xl px-3 py-2 flex items-center justify-end gap-1.5">
+              <input id="uoStakeInput" type="number" value="1000" class="w-24 bg-transparent text-right text-sm font-extrabold outline-none tabular-nums" />
+              <span class="text-xs font-bold text-slate-300">KHR</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="leading-tight"><div class="text-[9px] text-slate-400 font-bold">BALANCE</div><div id="uoBalanceText" class="text-xs font-black text-[#e6c465] tabular-nums">50,000 KHR</div></div>
+              <button id="uoResetBtn" class="px-2 py-1 rounded bg-[#25283d] border border-slate-600 text-[10px] font-bold">Reset</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-3 pt-1">
+            <button id="uoCoinsBtn" class="btn-glossy-blue w-20 h-16 rounded-2xl text-white text-2xl flex items-center justify-center"><i class="fa-solid fa-coins"></i></button>
+            <button id="uoPlayBtn" class="btn-glossy-green w-28 py-4 rounded-2xl text-white text-3xl flex items-center justify-center"><i class="fa-solid fa-play ml-1"></i></button>
+            <button id="uoRepeatBtn" class="btn-glossy-blue w-20 h-16 rounded-2xl text-white text-2xl flex items-center justify-center"><i class="fa-solid fa-rotate-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- GAME 4: MIDGARD ZOMBIES (5x3 Norse Slot)                            -->
+    <!-- =================================================================== -->
+    <div id="screenMidgard" class="hidden flex-1 flex flex-col overflow-y-auto" style="background: radial-gradient(circle at 50% 20%, #1a3b2e 0%, #0d1c16 65%, #070d0a 100%);">
+      <div class="max-w-lg w-full mx-auto flex-1 flex flex-col justify-between p-3 sm:p-4 gap-3 min-h-full">
+        <!-- Header -->
+        <div class="flex items-center justify-between">
+          <button data-back-lobby class="w-9 h-9 rounded-full bg-black/40 border border-emerald-500/40 text-emerald-200 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+          <div class="text-center leading-none">
+            <div class="text-lg font-black tracking-wide text-amber-400 drop-shadow">MIDGARD</div>
+            <div class="text-xl font-black tracking-widest text-emerald-400 drop-shadow">ZOMBIES</div>
+          </div>
+          <div class="bg-black/50 border border-emerald-500/40 rounded-lg px-2.5 py-1 text-right">
+            <div class="text-[9px] text-emerald-300 font-bold">USD</div>
+            <div id="midBal" class="text-xs font-black text-white tabular-nums">$1,000.00</div>
           </div>
         </div>
 
+        <!-- Status Bar -->
+        <div id="midStatus" class="text-center bg-[#231926]/90 border border-purple-500/40 rounded-xl py-1.5 text-xs font-bold text-slate-200">Press "PLAY"</div>
+
+        <!-- Jackpot Banners -->
+        <div class="grid grid-cols-4 gap-1.5 text-center">
+          <div class="rounded-lg py-1 bg-gradient-to-b from-rose-700 to-rose-950 border border-rose-400/60"><div class="text-[9px] font-black text-rose-200">GRAND</div><div class="text-xs font-black text-white">X500</div></div>
+          <div class="rounded-lg py-1 bg-gradient-to-b from-purple-700 to-purple-950 border border-purple-400/60"><div class="text-[9px] font-black text-purple-200">MAJOR</div><div class="text-xs font-black text-white">X150</div></div>
+          <div class="rounded-lg py-1 bg-gradient-to-b from-indigo-700 to-indigo-950 border border-indigo-400/60"><div class="text-[9px] font-black text-indigo-200">MINOR</div><div class="text-xs font-black text-white">X50</div></div>
+          <div class="rounded-lg py-1 bg-gradient-to-b from-teal-700 to-teal-950 border border-teal-400/60"><div class="text-[9px] font-black text-teal-200">MINI</div><div class="text-xs font-black text-white">X20</div></div>
+        </div>
+
+        <!-- 5x3 Wooden Grid -->
+        <div id="midGrid" class="grid grid-cols-5 gap-1.5 bg-[#1b1412] p-2 rounded-2xl border-4 border-[#4d3726] shadow-2xl"></div>
+
+        <!-- Stake Display -->
+        <div class="flex items-center justify-between bg-black/50 px-3 py-1.5 rounded-xl border border-emerald-800/60 text-xs">
+          <span class="text-slate-300">Bet: <strong id="midStakeText" class="text-amber-300">$1.00</strong></span>
+          <div class="flex gap-1.5">
+            <button data-midbet="-0.5" class="px-2 py-0.5 rounded bg-slate-800 text-white font-bold">-</button>
+            <button data-midbet="0.5" class="px-2 py-0.5 rounded bg-slate-800 text-white font-bold">+</button>
+          </div>
+        </div>
+
+        <!-- Bottom Spin Controls: Purple Turbo | Large Round Green Play | Purple Auto -->
+        <div class="flex items-center justify-center gap-4 pb-2">
+          <button id="midTurboBtn" class="w-16 h-16 rounded-full bg-gradient-to-b from-purple-500 to-purple-800 border-4 border-[#4d3726] text-white text-xl shadow-lg flex items-center justify-center active:scale-95 transition" title="Turbo"><i class="fa-solid fa-bolt"></i></button>
+          <button id="midPlayBtn" class="w-24 h-24 rounded-full bg-gradient-to-b from-emerald-400 to-green-700 border-4 border-[#6e5235] text-white text-4xl shadow-[0_0_25px_rgba(34,197,94,0.45)] flex items-center justify-center hover:scale-105 active:scale-95 transition"><i class="fa-solid fa-play ml-1"></i></button>
+          <button id="midAutoBtn" class="w-16 h-16 rounded-full bg-gradient-to-b from-purple-500 to-purple-800 border-4 border-[#4d3726] text-white text-xl shadow-lg flex items-center justify-center active:scale-95 transition" title="Auto Spin"><i class="fa-solid fa-rotate"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- GAME 5: LAS VEGAS (Emerald-Green 5x3 Casino Slot)                   -->
+    <!-- =================================================================== -->
+    <div id="screenVegas" class="hidden flex-1 flex flex-col overflow-y-auto bg-gradient-to-b from-[#06182c] via-[#042f2e] to-[#021212]">
+      <div class="max-w-xl w-full mx-auto flex-1 flex flex-col justify-between p-3 sm:p-4 gap-3 min-h-full">
+        <div class="flex items-center justify-between">
+          <button data-back-lobby class="w-9 h-9 rounded-full bg-black/40 border border-emerald-400/50 text-emerald-200 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+          <h2 class="font-script text-3xl text-emerald-400 drop-shadow-[0_0_12px_rgba(52,211,153,0.75)]">Las Vegas</h2>
+          <div class="bg-black/50 border border-emerald-400/40 rounded-lg px-2.5 py-1 text-right">
+            <div class="text-[9px] text-emerald-300 font-bold">BALANCE</div>
+            <div id="vegasBal" class="text-xs font-black text-white tabular-nums">$1,000.00</div>
+          </div>
+        </div>
+
+        <div id="vegasStatus" class="text-center bg-[#06322d] border border-emerald-400/50 rounded-full py-1.5 text-xs font-bold text-emerald-100">Place a bet</div>
+
+        <!-- Emerald Metallic Frame with Side Paylines -->
+        <div class="bg-gradient-to-b from-emerald-600 to-teal-900 p-2 rounded-2xl border-2 border-emerald-300 shadow-2xl">
+          <div class="flex items-center gap-1.5">
+            <div class="hidden sm:flex flex-col justify-between gap-1 text-[9px] font-black text-emerald-950">
+              <span class="w-4 h-4 rounded-full bg-emerald-200 flex items-center justify-center">2</span>
+              <span class="w-4 h-4 rounded-full bg-emerald-200 flex items-center justify-center">6</span>
+              <span class="w-4 h-4 rounded-full bg-emerald-200 flex items-center justify-center">4</span>
+              <span class="w-4 h-4 rounded-full bg-emerald-200 flex items-center justify-center">9</span>
+              <span class="w-4 h-4 rounded-full bg-emerald-400 flex items-center justify-center">1</span>
+            </div>
+            <div id="vegasGrid" class="flex-1 grid grid-cols-5 gap-1 bg-[#041f1c] p-1.5 rounded-xl"></div>
+            <div class="hidden sm:flex flex-col justify-between gap-1 text-[9px] font-black text-emerald-950">
+              <span class="w-4 h-4 rounded-full bg-emerald-200 flex items-center justify-center">2</span>
+              <span class="w-4 h-4 rounded-full bg-emerald-200 flex items-center justify-center">6</span>
+              <span class="w-4 h-4 rounded-full bg-emerald-200 flex items-center justify-center">4</span>
+              <span class="w-4 h-4 rounded-full bg-emerald-200 flex items-center justify-center">9</span>
+              <span class="w-4 h-4 rounded-full bg-emerald-400 flex items-center justify-center">1</span>
+            </div>
+          </div>
+          <!-- Bottom Payline Pills -->
+          <div class="flex items-center justify-center gap-2 mt-2">
+            <button data-vline="1" class="vegas-line w-7 h-7 rounded-full bg-emerald-400 text-emerald-950 font-black text-xs">1</button>
+            <button data-vline="3" class="vegas-line w-7 h-7 rounded-full bg-emerald-900 text-emerald-200 font-black text-xs border border-emerald-400/50">3</button>
+            <button data-vline="5" class="vegas-line w-7 h-7 rounded-full bg-emerald-900 text-emerald-200 font-black text-xs border border-emerald-400/50">5</button>
+            <button data-vline="7" class="vegas-line w-7 h-7 rounded-full bg-emerald-900 text-emerald-200 font-black text-xs border border-emerald-400/50">7</button>
+            <button data-vline="9" class="vegas-line w-7 h-7 rounded-full bg-emerald-900 text-emerald-200 font-black text-xs border border-emerald-400/50">9</button>
+          </div>
+        </div>
+
+        <!-- Bottom Magenta Pills + Green Play -->
+        <div class="flex items-center justify-between gap-2 pb-2">
+          <div class="grid grid-cols-2 gap-1.5 flex-1">
+            <button data-vq="min" class="vegas-q py-1.5 rounded-full btn-magenta-pill text-[11px] font-black text-white">MIN</button>
+            <button data-vq="x2" class="vegas-q py-1.5 rounded-full btn-magenta-pill text-[11px] font-black text-white">X2</button>
+            <button data-vq="half" class="vegas-q py-1.5 rounded-full btn-magenta-pill text-[11px] font-black text-white">X/2</button>
+            <button data-vq="max" class="vegas-q py-1.5 rounded-full btn-magenta-pill text-[11px] font-black text-white">MAX</button>
+          </div>
+          <div class="text-center px-2">
+            <div class="text-[9px] text-emerald-300 font-bold">STAKE</div>
+            <div id="vegasStakeText" class="text-xs font-black text-white">$1.00</div>
+          </div>
+          <button id="vegasPlayBtn" class="w-20 h-20 rounded-full bg-gradient-to-b from-emerald-300 via-emerald-500 to-teal-700 border-4 border-emerald-100 text-white text-3xl shadow-xl flex items-center justify-center active:scale-95 transition shrink-0"><i class="fa-solid fa-play ml-1"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- GAME 6: BURNING HOT (Fiery Lava Cave 5x3 Golden Fruits)             -->
+    <!-- =================================================================== -->
+    <div id="screenBurning" class="hidden flex-1 flex flex-col overflow-y-auto" style="background: radial-gradient(circle at 50% 80%, #9a3412 0%, #3b1106 45%, #120d16 100%);">
+      <div class="max-w-lg w-full mx-auto flex-1 flex flex-col justify-between p-3 sm:p-4 gap-3 min-h-full">
+        <div class="flex items-center justify-between">
+          <button data-back-lobby class="w-9 h-9 rounded-lg bg-slate-800/80 border border-orange-500/40 text-orange-200 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+          <span class="text-base font-black text-amber-400 tracking-wider uppercase drop-shadow">🔥 Burning Hot</span>
+          <div class="bg-black/50 border border-amber-500/50 rounded-lg px-2.5 py-1 text-right">
+            <div class="text-[9px] text-amber-300 font-bold">USD</div>
+            <div id="burnBal" class="text-xs font-black text-white tabular-nums">$1,000.00</div>
+          </div>
+        </div>
+
+        <div id="burnStatus" class="text-center bg-slate-800/90 border border-slate-500/60 rounded-xl py-1.5 text-xs font-bold text-amber-100">Place a bet</div>
+
+        <!-- Stone Dragon Teeth Frame -->
+        <div class="bg-[#1b1824] p-2.5 rounded-2xl border-4 border-[#5a5063] shadow-[0_0_30px_rgba(234,88,12,0.35)]">
+          <div id="burnGrid" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+
+        <!-- Hexagonal Stone Spin Button & Stone Side Buttons -->
+        <div class="flex items-center justify-center gap-4 pb-2">
+          <button id="burnBetBtn" class="hex-btn w-16 h-16 bg-gradient-to-b from-slate-500 to-slate-800 text-amber-300 text-xl flex items-center justify-center shadow-lg" title="Cycle Bet"><i class="fa-solid fa-coins"></i></button>
+          <button id="burnPlayBtn" class="hex-btn w-24 h-24 bg-gradient-to-b from-sky-300 via-blue-500 to-indigo-800 text-white text-3xl flex items-center justify-center shadow-[0_0_25px_rgba(251,191,36,0.65)] hover:scale-105 active:scale-95 transition"><i class="fa-solid fa-play ml-1"></i></button>
+          <button id="burnAutoBtn" class="hex-btn w-16 h-16 bg-gradient-to-b from-slate-500 to-slate-800 text-amber-300 text-xl flex items-center justify-center shadow-lg" title="Auto Spin"><i class="fa-solid fa-rotate"></i></button>
+        </div>
+        <div class="text-center text-xs text-amber-200 font-bold">Bet: <span id="burnStakeText">$1.00</span></div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- GAME 7: CRYSTAL (7x7 Cascading Gem Match)                           -->
+    <!-- =================================================================== -->
+    <div id="screenCrystal" class="hidden flex-1 flex flex-col overflow-y-auto" style="background: linear-gradient(180deg, #162e29 0%, #1d3528 55%, #0c1714 100%);">
+      <div class="max-w-lg w-full mx-auto flex-1 flex flex-col justify-between p-3 gap-2.5 min-h-full">
+        <div class="flex items-center justify-between">
+          <button data-back-lobby class="w-9 h-9 rounded-full bg-black/40 border border-white/20 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+          <h2 class="text-base font-black tracking-widest text-white uppercase">CRYSTAL</h2>
+          <div class="bg-black/40 border border-sky-400/40 rounded-lg px-2.5 py-1 text-right">
+            <div class="text-[9px] text-sky-300 font-bold">USD</div>
+            <div id="crysBal" class="text-xs font-black text-white tabular-nums">$1,000.00</div>
+          </div>
+        </div>
+
+        <div id="crysStatus" class="text-center text-xs font-bold text-sky-200 min-h-[18px]">Tap PLAY to match 7x7 gems &amp; WILD suns!</div>
+
+        <!-- 7x7 Gem Grid -->
+        <div id="crysGrid" class="grid grid-cols-7 gap-1 bg-black/35 p-1.5 rounded-xl border border-slate-400/30 shadow-2xl"></div>
+
+        <!-- Bottom Controls -->
+        <div class="space-y-2 pb-1">
+          <div class="grid grid-cols-4 gap-1.5">
+            <button data-cq="min" class="crys-q py-1.5 rounded-lg bg-slate-700/80 text-slate-200 text-[11px] font-bold">MIN</button>
+            <button data-cq="x2" class="crys-q py-1.5 rounded-lg bg-slate-700/80 text-slate-200 text-[11px] font-bold">X2</button>
+            <button data-cq="half" class="crys-q py-1.5 rounded-lg bg-slate-700/80 text-slate-200 text-[11px] font-bold">X/2</button>
+            <button data-cq="max" class="crys-q py-1.5 rounded-lg bg-slate-700/80 text-slate-200 text-[11px] font-bold">MAX</button>
+          </div>
+          <div class="flex items-center gap-2 bg-[#1a2838] p-2 rounded-xl border border-slate-600/60">
+            <div class="flex-1 px-2">
+              <div id="crysStakeText" class="text-sm font-black text-white">$1.00</div>
+              <div class="text-[9px] text-slate-400">From $0.50 - to $500.00</div>
+            </div>
+            <button id="crysPlayBtn" class="px-8 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-black text-sm shadow-lg transition">PLAY</button>
+          </div>
+          <div class="flex items-center justify-center gap-4 text-[10px] font-bold text-slate-300">
+            <span><i class="fa-solid fa-gear mr-1"></i>SETTINGS</span>
+            <button id="crysAutoBtn" class="px-3 py-1 rounded-full border border-sky-400/60 text-sky-300">AUTO</button>
+            <span><i class="fa-solid fa-bolt mr-1 text-amber-400"></i>ONE-CLICK</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- GAME 8: WESTERN (Rustic Wooden Saloon 5x3)                          -->
+    <!-- =================================================================== -->
+    <div id="screenWestern" class="hidden flex-1 flex flex-col overflow-y-auto" style="background: linear-gradient(180deg, #3b2314 0%, #24150c 60%, #140b06 100%);">
+      <div class="max-w-lg w-full mx-auto flex-1 flex flex-col justify-between p-3 sm:p-4 gap-3 min-h-full">
+        <!-- Header with WESTERN & JACKPOT -->
+        <div class="flex items-center justify-between gap-2">
+          <button data-back-lobby class="w-9 h-9 rounded-lg bg-[#5c361d] border border-amber-500/40 text-amber-200 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+          <div class="bg-[#e8cfa3] text-[#7f1d1d] px-3 py-1 rounded border-2 border-[#78350f] font-western text-lg tracking-wider shadow">WESTERN</div>
+          <div class="bg-black/80 border border-amber-500/70 rounded px-2.5 py-1 text-center">
+            <div class="text-[9px] font-bold text-amber-400">★ JACKPOT ★</div>
+            <div id="westJackpot" class="text-xs font-black text-white tabular-nums">155.49</div>
+          </div>
+        </div>
+
+        <!-- 5x3 Rustic Grid -->
+        <div class="bg-[#2c190f] p-2 rounded-xl border-4 border-[#6e4222] shadow-2xl">
+          <div class="flex items-center gap-1.5">
+            <div class="hidden sm:flex flex-col justify-between gap-1 text-[9px] font-black text-amber-100 bg-[#5c361d] px-1 py-2 rounded">
+              <span>2</span><span>6</span><span>4</span><span>9</span><span class="text-amber-400">1</span>
+            </div>
+            <div id="westGrid" class="flex-1 grid grid-cols-5 gap-1"></div>
+          </div>
+        </div>
+
+        <div id="westStatus" class="text-center bg-black/75 border border-amber-800/70 rounded-lg py-2 text-xs font-bold text-amber-200">CLICK "SPIN" TO START THE GAME</div>
+
+        <!-- Total Stake & Balance -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-black/70 border border-[#6e4222] rounded-lg p-2 text-center">
+            <div class="text-[9px] text-amber-400 font-bold">TOTAL STAKE:</div>
+            <div id="westStakeText" class="text-sm font-black text-white">$1.00 USD</div>
+          </div>
+          <div class="bg-black/70 border border-[#6e4222] rounded-lg p-2 flex items-center justify-between px-3">
+            <button id="westStakeMinus" class="w-7 h-7 rounded bg-amber-700 text-white font-black">-</button>
+            <span id="westStakeMult" class="text-sm font-black text-white">1</span>
+            <button id="westStakePlus" class="w-7 h-7 rounded bg-amber-700 text-white font-black">+</button>
+          </div>
+        </div>
+
+        <!-- Textured Orange Coins & Green Play Buttons -->
+        <div class="grid grid-cols-2 gap-3 pb-2">
+          <button id="westCoinsBtn" class="py-4 rounded-xl bg-gradient-to-b from-amber-500 to-orange-700 border-2 border-amber-300 text-[#3b1b0a] text-2xl font-black shadow-lg active:scale-95 transition flex items-center justify-center gap-2"><i class="fa-solid fa-coins"></i> <span id="westBalText" class="text-xs font-black text-white">$1,000</span></button>
+          <button id="westPlayBtn" class="py-4 rounded-xl bg-gradient-to-b from-lime-500 to-green-700 border-2 border-lime-300 text-green-950 text-3xl shadow-lg active:scale-95 transition flex items-center justify-center"><i class="fa-solid fa-play"></i></button>
+        </div>
       </div>
     </div>
 
   </div>
 
-  <!-- GENERIC MODAL (for Quick Spin games, T&C, History, Rules) -->
+  <!-- GENERIC MODAL (Info, T&C, History) -->
   <div id="infoModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-[#171a2f] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
-      <div class="flex items-center justify-between px-4 py-3 bg-[#101223] border-b border-slate-800">
-        <h3 id="infoModalTitle" class="text-sm font-extrabold text-white">Modal Title</h3>
-        <button id="infoModalClose" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
-          <i class="fa-solid fa-xmark text-xs"></i>
-        </button>
+    <div class="w-full max-w-md bg-[#161a30] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between px-4 py-3 bg-[#0f1324] border-b border-slate-800">
+        <h3 id="infoModalTitle" class="text-sm font-extrabold text-white">Title</h3>
+        <button id="infoModalClose" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
       </div>
       <div id="infoModalBody" class="p-4 overflow-y-auto text-xs text-slate-300 space-y-3"></div>
     </div>
@@ -514,49 +740,61 @@
 
   <script>
     // =========================================================================
-    // 1. GLOBAL STATE & CATALOG
+    // 1. GLOBAL STATE
     // =========================================================================
-    const LOBBY_GAMES = [
-      { id: 'under-over-7', title: 'Under and Over 7', cats: ['All', 'Best', 'Lotteries'], badges: ['DEMO'], win: 'Win up to x5.8', grad: 'from-cyan-950 via-slate-900 to-amber-950/60', emoji: '🎲', exact: true },
-      { id: 'crash', title: 'SkyMultiplier (Crash)', cats: ['All', 'For you', 'Best'], badges: ['DEMO', 'BEST'], win: 'Live Flight Demo', grad: 'from-orange-900 via-rose-950 to-slate-950', emoji: '✈️', exact: true },
-      { id: 'santas-gift-ride', title: "Santa's Gift Ride", cats: ['All', 'For you', 'Lotteries'], badges: ['DEMO'], win: null, grad: 'from-sky-900 via-blue-950 to-indigo-950', emoji: '🎅' },
-      { id: 'midgard-zombies', title: 'Midgard Zombies', cats: ['All', 'For you'], badges: [], win: 'Win up to x800', grad: 'from-emerald-950 via-teal-900 to-slate-900', emoji: '🧟' },
-      { id: 'las-vegas', title: 'Las Vegas', cats: ['All', 'Best'], badges: [], win: 'Win up to x2000', grad: 'from-indigo-950 via-purple-900 to-slate-900', emoji: '🎰' },
-      { id: 'burning-hot', title: 'Burning Hot', cats: ['All', 'Best'], badges: ['DEMO'], win: 'Win up to x3000', grad: 'from-amber-950 via-red-900 to-slate-900', emoji: '🐉' },
-      { id: 'crystal-gems', title: 'Crystal Gems', cats: ['All', 'For you', 'Lotteries'], badges: ['DEMO'], win: null, grad: 'from-blue-950 via-cyan-900 to-indigo-950', emoji: '💎' },
-      { id: 'wild-west', title: 'Wild West', cats: ['All', 'Best', 'For you'], badges: ['DEMO', 'BEST'], win: null, grad: 'from-stone-800 via-amber-900 to-slate-900', emoji: '🤠' }
+    const GAMES = [
+      { id: 'santa', title: "Santa's Gift Ride", cats: ['All', 'For you', 'Lotteries'], badges: ['DEMO'], win: 'Win Tech Prizes', grad: 'from-sky-900 via-blue-900 to-indigo-950', emoji: '🚀' },
+      { id: 'crash', title: 'Crash (SkyMultiplier)', cats: ['All', 'For you', 'Best'], badges: ['DEMO', 'BEST'], win: 'Live Flight Demo', grad: 'from-orange-900 via-rose-950 to-slate-950', emoji: '✈️' },
+      { id: 'under-over-7', title: 'Under and Over 7', cats: ['All', 'Best', 'Lotteries'], badges: ['DEMO'], win: 'Win up to x5.8', grad: 'from-cyan-950 via-slate-900 to-amber-950/60', emoji: '🎲' },
+      { id: 'midgard', title: 'Midgard Zombies', cats: ['All', 'For you'], badges: ['DEMO'], win: 'Win up to X500', grad: 'from-emerald-950 via-teal-900 to-slate-900', emoji: '🧟' },
+      { id: 'vegas', title: 'Las Vegas', cats: ['All', 'Best'], badges: ['DEMO'], win: 'Win up to x2000', grad: 'from-emerald-900 via-teal-950 to-slate-950', emoji: '🎰' },
+      { id: 'burning', title: 'Burning Hot', cats: ['All', 'Best'], badges: ['DEMO'], win: 'Win up to x3000', grad: 'from-amber-900 via-red-950 to-slate-950', emoji: '🔥' },
+      { id: 'crystal', title: 'Crystal', cats: ['All', 'For you', 'Lotteries'], badges: ['DEMO'], win: '7x7 Gem Match', grad: 'from-teal-950 via-sky-950 to-slate-950', emoji: '💎' },
+      { id: 'western', title: 'Western', cats: ['All', 'Best', 'For you'], badges: ['DEMO', 'BEST'], win: 'Jackpot 155.49', grad: 'from-amber-950 via-stone-900 to-black', emoji: '🤠' }
     ];
 
     const state = {
-      activeScreen: 'lobby', // 'lobby' | 'under-over-7' | 'crash'
-      activeCat: 'All',
-      favorites: ['under-over-7', 'crash'],
-      isMobilePreview: false,
-      // Under & Over 7
-      uoBalance: 50000,
-      uoStake: 1000,
-      uoOdds: 'under', // 'over' | 'equal' | 'under'
-      uoMuted: false,
-      // SkyMultiplier
-      skyBalance: 1000.00,
+      screen: 'lobby',
+      cat: 'All',
+      favorites: ['crash', 'under-over-7'],
+      usd: 1000.00,
+      khr: 50000,
+      // Santa
+      santaTickets: 1,
+      santaGlobes: 0,
+      // Crash
       skyBet: 10.00,
-      skyMuted: true,
-      skyRecent: [1.84, 3.42, 1.15, 12.60, 2.09, 1.47, 5.88, 1.03, 2.75, 4.19]
+      skyRecent: [1.84, 3.42, 1.15, 12.60, 2.09, 1.47, 5.88, 1.03, 2.75, 4.19],
+      // Under/Over 7
+      uoStake: 1000,
+      uoOdds: 'under',
+      // Midgard
+      midStake: 1.00,
+      // Vegas
+      vegasStake: 1.00,
+      vegasLine: 1,
+      // Burning Hot
+      burnStake: 1.00,
+      // Crystal
+      crysStake: 1.00,
+      // Western
+      westMult: 1,
+      westJackpot: 155.49
     };
 
-    function showToast(msg, type = 'info') {
+    function toast(msg, type = 'info') {
       const box = document.getElementById('toastContainer');
       const cls = {
-        success: 'bg-emerald-600/95 border-emerald-400 text-white',
-        error: 'bg-rose-600/95 border-rose-400 text-white',
-        gold: 'bg-amber-500/95 border-amber-300 text-[#141522]',
-        info: 'bg-[#1a1d33]/95 border-slate-600 text-slate-100'
-      }[type] || 'bg-[#1a1d33]/95 border-slate-600 text-slate-100';
+        success: 'bg-emerald-600 border-emerald-400 text-white',
+        error: 'bg-rose-600 border-rose-400 text-white',
+        gold: 'bg-amber-500 border-amber-300 text-[#141522]',
+        info: 'bg-[#1a1e36] border-slate-600 text-white'
+      }[type] || 'bg-[#1a1e36] border-slate-600 text-white';
       const el = document.createElement('div');
-      el.className = `toast-pop px-4 py-2.5 rounded-xl border text-xs font-bold shadow-2xl ${cls}`;
+      el.className = `toast-pop px-4 py-2 rounded-xl border text-xs font-bold shadow-2xl ${cls}`;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2500);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2400);
     }
 
     function openModal(title, html) {
@@ -565,599 +803,492 @@
       document.getElementById('infoModal').classList.remove('hidden');
     }
 
-    function closeModal() {
-      document.getElementById('infoModal').classList.add('hidden');
+    function syncBalances() {
+      const usdStr = `$${state.usd.toFixed(2)}`;
+      const khrStr = `${state.khr.toLocaleString('en-US')} KHR`;
+      document.getElementById('headerUsdBal').textContent = usdStr;
+      document.getElementById('headerKhrBal').textContent = khrStr;
+      document.getElementById('skyBalanceText').textContent = usdStr;
+      document.getElementById('uoBalanceText').textContent = khrStr;
+      document.getElementById('midBal').textContent = usdStr;
+      document.getElementById('vegasBal').textContent = usdStr;
+      document.getElementById('burnBal').textContent = usdStr;
+      document.getElementById('crysBal').textContent = usdStr;
+      document.getElementById('westBalText').textContent = `$${state.usd.toFixed(0)}`;
+      document.getElementById('desktopFavCount').textContent = state.favorites.length;
     }
 
-    // =========================================================================
-    // 2. SCREEN SWITCHING & DESKTOP/MOBILE PREVIEW
-    // =========================================================================
-    function showScreen(screen) {
-      state.activeScreen = screen;
-      document.getElementById('screenLobby').classList.toggle('hidden', screen !== 'lobby');
-      document.getElementById('screenUnderOver').classList.toggle('hidden', screen !== 'under-over-7');
-      document.getElementById('screenCrash').classList.toggle('hidden', screen !== 'crash');
-
-      if (screen === 'crash') {
+    function showScreen(id) {
+      state.screen = id;
+      const map = {
+        lobby: 'screenLobby',
+        santa: 'screenSanta',
+        crash: 'screenCrash',
+        'under-over-7': 'screenUnderOver',
+        midgard: 'screenMidgard',
+        vegas: 'screenVegas',
+        burning: 'screenBurning',
+        crystal: 'screenCrystal',
+        western: 'screenWestern'
+      };
+      Object.entries(map).forEach(([k, elId]) => {
+        document.getElementById(elId).classList.toggle('hidden', k !== id);
+      });
+      if (id === 'crash') {
         resizeSkyCanvas();
         if (!skyLoopStarted) startSkyEngine();
       }
     }
 
     function setMobilePreview(mobile) {
-      state.isMobilePreview = mobile;
       const wrap = document.getElementById('appWrapper');
       const notch = document.getElementById('mobileNotch');
       const dNav = document.getElementById('desktopNav');
       const bNav = document.getElementById('bottomNav');
       const grid = document.getElementById('gameGrid');
-      const bDesk = document.getElementById('toggleDesktopBtn');
-      const bMob = document.getElementById('toggleMobileBtn');
-
+      const bD = document.getElementById('toggleDesktopBtn');
+      const bM = document.getElementById('toggleMobileBtn');
       if (mobile) {
         wrap.classList.add('mobile-frame-active');
         notch.classList.remove('hidden');
-        dNav.classList.add('hidden');
-        dNav.classList.remove('lg:flex');
-        bNav.classList.remove('lg:hidden', 'fixed');
-        bNav.classList.add('sticky', 'bottom-0', 'w-full', 'shrink-0');
+        dNav.classList.add('hidden'); dNav.classList.remove('lg:flex');
+        bNav.classList.remove('lg:hidden', 'fixed'); bNav.classList.add('sticky', 'bottom-0', 'w-full', 'shrink-0');
         grid.className = 'grid grid-cols-2 gap-3';
-        bMob.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-blue-600 text-white flex items-center gap-1';
-        bDesk.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white flex items-center gap-1';
+        bM.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-600 text-white flex items-center gap-1';
+        bD.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white flex items-center gap-1';
       } else {
         wrap.classList.remove('mobile-frame-active');
         notch.classList.add('hidden');
         dNav.classList.add('lg:flex');
-        bNav.classList.add('lg:hidden', 'fixed');
-        bNav.classList.remove('sticky');
+        bNav.classList.add('lg:hidden', 'fixed'); bNav.classList.remove('sticky');
         grid.className = 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4';
-        bDesk.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-blue-600 text-white flex items-center gap-1';
-        bMob.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white flex items-center gap-1';
+        bD.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-600 text-white flex items-center gap-1';
+        bM.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white flex items-center gap-1';
       }
-      if (state.activeScreen === 'crash') setTimeout(resizeSkyCanvas, 50);
+      if (state.screen === 'crash') setTimeout(resizeSkyCanvas, 50);
     }
 
-    // =========================================================================
-    // 3. LOBBY RENDERING & QUICK SPIN DEMO
-    // =========================================================================
-    function renderLobbyGames() {
+    function renderLobby() {
       const grid = document.getElementById('gameGrid');
-      const list = LOBBY_GAMES.filter(g => state.activeCat === 'Favorites' ? state.favorites.includes(g.id) : g.cats.includes(state.activeCat));
-      document.getElementById('desktopFavCount').textContent = state.favorites.length;
-      document.getElementById('lobbyHeading').textContent = state.activeCat === 'All' ? 'All Games' : state.activeCat;
-
+      const list = GAMES.filter(g => state.cat === 'Favorites' ? state.favorites.includes(g.id) : g.cats.includes(state.cat));
+      document.getElementById('lobbyHeading').textContent = state.cat === 'All' ? `All Games (${list.length})` : `${state.cat} (${list.length})`;
       grid.innerHTML = list.map(g => {
         const isFav = state.favorites.includes(g.id);
-        const badges = g.badges.map(b => `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-black ${b === 'BEST' ? 'bg-amber-400 text-[#141522]' : 'bg-sky-500 text-white'}">${b}</span>`).join('');
         return `
-          <article data-id="${g.id}" class="game-card bg-[#171a2f] border ${g.exact ? 'border-amber-500/40' : 'border-slate-700/70'} rounded-2xl overflow-hidden cursor-pointer flex flex-col">
+          <article data-id="${g.id}" class="game-card bg-[#161a30] border border-slate-700/70 rounded-2xl overflow-hidden cursor-pointer flex flex-col">
             <div class="relative aspect-[16/10] bg-gradient-to-br ${g.grad} flex flex-col items-center justify-center p-2">
-              <div class="absolute top-2 left-2 flex gap-1">${badges}</div>
-              ${g.exact ? '<span class="absolute top-2 right-2 text-[9px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.5 rounded-full">EXACT</span>' : ''}
+              <div class="absolute top-2 left-2 flex gap-1">
+                ${g.badges.map(b => `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-black ${b === 'BEST' ? 'bg-amber-400 text-[#141522]' : 'bg-sky-500 text-white'}">${b}</span>`).join('')}
+              </div>
               <span class="text-4xl drop-shadow-lg">${g.emoji}</span>
-              ${g.win ? `<div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 py-1.5 text-[10px] font-bold text-white">${g.win.replace(/(x[\d.]+)/i, '<span class="text-amber-400 font-black">$1</span>')}</div>` : ''}
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 py-1 text-[10px] font-bold text-amber-300">${g.win}</div>
             </div>
             <div class="px-3 py-2 flex items-center justify-between gap-1">
               <h3 class="text-xs font-bold text-white truncate">${g.title}</h3>
-              <button data-fav="${g.id}" class="fav-btn w-7 h-7 rounded-lg flex items-center justify-center ${isFav ? 'text-yellow-400' : 'text-slate-400 hover:text-yellow-300'}">
-                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-star text-xs"></i>
-              </button>
+              <button data-fav="${g.id}" class="fav-btn w-7 h-7 rounded-lg flex items-center justify-center ${isFav ? 'text-yellow-400' : 'text-slate-400 hover:text-yellow-300'}"><i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-star text-xs"></i></button>
             </div>
           </article>
         `;
       }).join('');
-
-      grid.querySelectorAll('.game-card').forEach(card => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('.fav-btn')) return;
-          const id = card.dataset.id;
-          if (id === 'under-over-7') showScreen('under-over-7');
-          else if (id === 'crash') showScreen('crash');
-          else openQuickSpin(LOBBY_GAMES.find(x => x.id === id));
-        });
-      });
-      grid.querySelectorAll('.fav-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const id = btn.dataset.fav;
-          const i = state.favorites.indexOf(id);
-          if (i === -1) state.favorites.push(id); else state.favorites.splice(i, 1);
-          renderLobbyGames();
-        });
-      });
+      grid.querySelectorAll('.game-card').forEach(c => c.addEventListener('click', e => {
+        if (e.target.closest('.fav-btn')) return;
+        showScreen(c.dataset.id);
+      }));
+      grid.querySelectorAll('.fav-btn').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = b.dataset.fav;
+        const i = state.favorites.indexOf(id);
+        if (i === -1) state.favorites.push(id); else state.favorites.splice(i, 1);
+        syncBalances(); renderLobby();
+      }));
     }
 
-    function openQuickSpin(game) {
-      const syms = [game.emoji, '💎', '⭐', '🔥', '🍀'];
-      openModal(game.title, `
-        <div class="rounded-xl bg-gradient-to-br ${game.grad} p-5 border border-slate-700 flex flex-col items-center gap-4">
-          <div class="grid grid-cols-3 gap-2 w-full">
-            <div id="qs1" class="h-16 bg-black/40 border border-white/15 rounded-xl flex items-center justify-center text-3xl">${game.emoji}</div>
-            <div id="qs2" class="h-16 bg-black/40 border border-white/15 rounded-xl flex items-center justify-center text-3xl">💎</div>
-            <div id="qs3" class="h-16 bg-black/40 border border-white/15 rounded-xl flex items-center justify-center text-3xl">⭐</div>
-          </div>
-          <div id="qsMsg" class="text-[11px] font-bold text-white bg-black/30 px-3 py-1 rounded-full">Free Quick Spin Demo</div>
-        </div>
-        <button id="qsBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-xs">SPIN DEMO</button>
-      `);
-      document.getElementById('qsBtn').addEventListener('click', () => {
-        const els = [document.getElementById('qs1'), document.getElementById('qs2'), document.getElementById('qs3')];
-        els.forEach(e => e.classList.add('reel-spinning'));
-        setTimeout(() => {
-          const vals = [0, 1, 2].map(() => syms[Math.floor(Math.random() * syms.length)]);
-          els.forEach((e, i) => { e.classList.remove('reel-spinning'); e.textContent = vals[i]; });
-          const msg = document.getElementById('qsMsg');
-          if (vals[0] === vals[1] && vals[1] === vals[2]) msg.textContent = 'JACKPOT MATCH! 🎉';
-          else if (vals[0] === vals[1] || vals[1] === vals[2] || vals[0] === vals[2]) msg.textContent = 'Nice Pair Match! ✨';
-          else msg.textContent = 'Spin again!';
-        }, 500);
+    // =========================================================================
+    // 2. GAME 1: SANTA'S GIFT RIDE LOGIC
+    // =========================================================================
+    function initSanta() {
+      const prizes = [
+        { name: '+$25.00 Demo USD!', usd: 25, emoji: '💵' },
+        { name: 'PlayStation 5 Prize Badge!', usd: 50, emoji: '🎮' },
+        { name: 'AirPods Max Prize Badge!', usd: 35, emoji: '🎧' },
+        { name: 'Golden Snow Globe (+1)!', usd: 15, emoji: '🔮' },
+        { name: 'iPhone Pro Prize Badge!', usd: 100, emoji: '📱' }
+      ];
+      document.getElementById('santaTakePartBtn').addEventListener('click', () => {
+        const rocket = document.getElementById('santaRocket');
+        rocket.style.transform = 'translateY(-40px) scale(1.15)';
+        setTimeout(() => { rocket.style.transform = ''; }, 380);
+        const p = prizes[Math.floor(Math.random() * prizes.length)];
+        state.usd += p.usd;
+        state.santaGlobes += 1;
+        state.santaTickets = Math.max(1, state.santaTickets);
+        document.getElementById('santaGlobeCount').textContent = state.santaGlobes;
+        document.getElementById('santaResultText').textContent = `${p.emoji} You won: ${p.name}`;
+        syncBalances();
+        toast(`Santa Prize: ${p.name}`, 'gold');
+      });
+      document.getElementById('santaInfoBtn').addEventListener('click', () => {
+        openModal("Santa's Gift Ride", `<p>Tap <strong>TAKE PART</strong> to launch Santa's red Christmas rocket and draw a virtual holiday prize from the 1X gift sack!</p>`);
       });
     }
 
     // =========================================================================
-    // 4. GAME 1: UNDER AND OVER 7 (EXACT REPLICA)
+    // 3. GAME 2: SKYMULTIPLIER / CRASH LOGIC
     // =========================================================================
-    function createDiceSVG(num) {
-      const pips = {
-        1: [[50, 50]],
-        2: [[28, 28], [72, 72]],
-        3: [[28, 28], [50, 50], [72, 72]],
-        4: [[28, 28], [72, 28], [28, 72], [72, 72]],
-        5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
-        6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]]
-      };
-      const dots = (pips[num] || pips[5]).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8.5" fill="#18181f" />`).join('');
-      return `
-        <svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-22 sm:h-22 drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)]">
-          <defs>
-            <linearGradient id="dieGrad${num}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="100%" stop-color="#d5d8e2" />
-            </linearGradient>
-          </defs>
-          <rect x="4" y="4" width="92" height="92" rx="20" fill="url(#dieGrad${num})" stroke="#b8bdc9" stroke-width="2" />
-          ${dots}
-        </svg>
-      `;
-    }
-
-    function updateUoUI() {
-      document.getElementById('uoBalanceText').textContent = `${state.uoBalance.toLocaleString('en-US')} KHR`;
-      document.getElementById('uoStakeInput').value = state.uoStake;
-      document.querySelectorAll('.uo-odds-card').forEach(btn => {
-        const active = btn.dataset.odds === state.uoOdds;
-        btn.classList.toggle('odds-card-active', active);
-        const radio = btn.querySelector('.odds-radio');
-        radio.style.background = active ? '#e0b857' : 'transparent';
-      });
-    }
-
-    let uoRolling = false;
-    function rollUnderOver() {
-      if (uoRolling) return;
-      state.uoStake = Math.max(100, parseInt(document.getElementById('uoStakeInput').value, 10) || 1000);
-      if (state.uoStake > state.uoBalance) {
-        showToast('Insufficient KHR balance. Tap Reset!', 'error');
-        return;
-      }
-      state.uoBalance -= state.uoStake;
-      uoRolling = true;
-      updateUoUI();
-
-      const d1El = document.getElementById('uoDie1');
-      const d2El = document.getElementById('uoDie2');
-      const banner = document.getElementById('uoResultBanner');
-      d1El.classList.add('dice-rolling');
-      d2El.classList.add('dice-rolling');
-      banner.textContent = 'Rolling dice...';
-      banner.className = 'text-center text-xs font-bold text-amber-300 min-h-[20px]';
-
-      setTimeout(() => {
-        const d1 = Math.floor(Math.random() * 6) + 1;
-        const d2 = Math.floor(Math.random() * 6) + 1;
-        const sum = d1 + d2;
-        d1El.classList.remove('dice-rolling');
-        d2El.classList.remove('dice-rolling');
-        d1El.innerHTML = createDiceSVG(d1);
-        d2El.innerHTML = createDiceSVG(d2);
-
-        let mult = 0;
-        if (state.uoOdds === 'over' && sum > 7) mult = 2.3;
-        if (state.uoOdds === 'equal' && sum === 7) mult = 5.8;
-        if (state.uoOdds === 'under' && sum < 7) mult = 2.3;
-
-        if (mult > 0) {
-          const win = Math.round(state.uoStake * mult);
-          state.uoBalance += win;
-          banner.textContent = `Sum ${sum}! YOU WON +${win.toLocaleString('en-US')} KHR`;
-          banner.className = 'text-center text-xs font-black text-emerald-400 min-h-[20px]';
-          showToast(`Won +${win.toLocaleString('en-US')} KHR!`, 'success');
-        } else {
-          banner.textContent = `Sum ${sum}. Try again!`;
-          banner.className = 'text-center text-xs font-bold text-rose-400 min-h-[20px]';
-        }
-        updateUoUI();
-        uoRolling = false;
-      }, 520);
-    }
-
-    // =========================================================================
-    // 5. GAME 2: SKYMULTIPLIER / CRASH (EXACT REPLICA)
-    // =========================================================================
-    let skyCanvas, skyCtx;
-    let skyLoopStarted = false;
-    let skyPhase = 'waiting'; // 'waiting' | 'flying' | 'crashed'
-    let skyMult = 1.00;
-    let skyCrashPoint = 2.50;
-    let skyFlightTime = 0;
-    let skyCountdown = 3.5;
-    let skyLastTs = 0;
-    let skyHasBet = false;
-    let skyQueuedBet = false;
-    let skyCashedOut = false;
+    let skyCanvas, skyCtx, skyLoopStarted = false;
+    let skyPhase = 'waiting', skyMult = 1.00, skyCrashPt = 2.5, skyFlightTime = 0, skyCountdown = 3.0, skyLastTs = 0;
+    let skyHasBet = false, skyQueued = false, skyCashed = false;
 
     function resizeSkyCanvas() {
       skyCanvas = document.getElementById('skyCanvas');
       if (!skyCanvas) return;
-      const rect = skyCanvas.parentElement.getBoundingClientRect();
-      skyCanvas.width = Math.max(300, rect.width);
-      skyCanvas.height = Math.max(240, rect.height);
+      const r = skyCanvas.parentElement.getBoundingClientRect();
+      skyCanvas.width = Math.max(300, r.width);
+      skyCanvas.height = Math.max(240, r.height);
       skyCtx = skyCanvas.getContext('2d');
     }
 
     function renderSkyRecent() {
-      const strip = document.getElementById('skyRecentStrip');
-      strip.innerHTML = state.skyRecent.map(m => {
-        let cls = 'bg-sky-500/20 text-sky-300 border-sky-500/40';
-        if (m >= 10) cls = 'bg-amber-500/25 text-amber-300 border-amber-400/60';
-        else if (m >= 2) cls = 'bg-purple-500/20 text-purple-300 border-purple-500/40';
-        return `<span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${cls}">${m.toFixed(2)}x</span>`;
+      document.getElementById('skyRecentStrip').innerHTML = state.skyRecent.map(m => {
+        const c = m >= 10 ? 'bg-amber-500/25 text-amber-300 border-amber-400/60' : m >= 2 ? 'bg-purple-500/20 text-purple-300 border-purple-500/40' : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+        return `<span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${c}">${m.toFixed(2)}x</span>`;
       }).join('');
     }
 
-    function updateSkyUI() {
-      document.getElementById('skyBalanceText').textContent = `$${state.skyBalance.toFixed(2)}`;
-      const btn = document.getElementById('skyActionBtn');
-      const statusText = document.getElementById('skyStatusText');
-      const statusDot = document.getElementById('skyStatusDot');
-      const multDisplay = document.getElementById('skyMultiplierDisplay');
-
-      if (skyPhase === 'waiting') {
-        statusText.textContent = `STARTING ${skyCountdown.toFixed(1)}s`;
-        statusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-        multDisplay.textContent = '1.00x';
-        multDisplay.className = 'absolute bottom-4 right-5 text-4xl sm:text-6xl font-black text-slate-300 tabular-nums';
-        if (skyQueuedBet) {
-          btn.textContent = 'CANCEL BET';
-          btn.className = 'w-full py-4 sm:py-5 rounded-xl bg-gradient-to-b from-amber-400 to-orange-500 text-navy-950 font-black text-sm sm:text-base tracking-wide shadow-lg transition uppercase';
-        } else {
-          btn.textContent = 'BET NEXT ROUND';
-          btn.className = 'w-full py-4 sm:py-5 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-black text-sm sm:text-base tracking-wide shadow-lg transition uppercase';
-        }
-      } else if (skyPhase === 'flying') {
-        statusText.textContent = 'IN FLIGHT';
-        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        multDisplay.textContent = `${skyMult.toFixed(2)}x`;
-        multDisplay.className = 'absolute bottom-4 right-5 text-4xl sm:text-6xl font-black text-white tabular-nums drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]';
-        if (skyHasBet && !skyCashedOut) {
-          const pot = (state.skyBet * skyMult).toFixed(2);
-          btn.textContent = `CASH OUT $${pot}`;
-          btn.className = 'w-full py-4 sm:py-5 rounded-xl bg-gradient-to-b from-orange-400 to-rose-500 text-white font-black text-sm sm:text-base tracking-wide shadow-lg shadow-orange-500/30 transition uppercase';
-        } else {
-          btn.textContent = skyQueuedBet ? 'QUEUED FOR NEXT' : 'BET NEXT ROUND';
-          btn.className = 'w-full py-4 sm:py-5 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-black text-sm sm:text-base tracking-wide shadow-lg transition uppercase';
-        }
-      } else {
-        statusText.textContent = 'CRASHED';
-        statusDot.className = 'w-2 h-2 rounded-full bg-rose-500';
-        multDisplay.textContent = `${skyMult.toFixed(2)}x`;
-        multDisplay.className = 'absolute bottom-4 right-5 text-4xl sm:text-6xl font-black text-rose-500 tabular-nums';
-        btn.textContent = skyQueuedBet ? 'QUEUED FOR NEXT' : 'BET NEXT ROUND';
-        btn.className = 'w-full py-4 sm:py-5 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-black text-sm sm:text-base tracking-wide shadow-lg transition uppercase';
-      }
-    }
-
-    function drawSkyScene() {
-      if (!skyCtx || !skyCanvas) return;
-      const w = skyCanvas.width;
-      const h = skyCanvas.height;
-      const ctx = skyCtx;
-
-      // Clear background
-      ctx.fillStyle = '#13162b';
-      ctx.fillRect(0, 0, w, h);
-
-      // Subtle mountain silhouettes
+    function drawSky() {
+      if (!skyCtx) return;
+      const w = skyCanvas.width, h = skyCanvas.height, ctx = skyCtx;
+      ctx.fillStyle = '#13162b'; ctx.fillRect(0, 0, w, h);
+      // Mountains
       ctx.fillStyle = '#1a1e38';
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      ctx.lineTo(0, h * 0.62);
-      ctx.lineTo(w * 0.25, h * 0.42);
-      ctx.lineTo(w * 0.52, h * 0.58);
-      ctx.lineTo(w * 0.78, h * 0.38);
-      ctx.lineTo(w, h * 0.54);
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // Axis dashed grid lines
-      const padL = 32, padB = 28;
-      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
-      ctx.lineWidth = 1;
-      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(0, h * 0.65); ctx.lineTo(w * 0.25, h * 0.42); ctx.lineTo(w * 0.55, h * 0.58); ctx.lineTo(w * 0.8, h * 0.38); ctx.lineTo(w, h * 0.55); ctx.lineTo(w, h); ctx.fill();
+      // Dotted grid
+      const padL = 30, padB = 26;
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)'; ctx.setLineDash([4, 4]);
       for (let i = 1; i <= 5; i++) {
         const y = h - padB - ((h - padB - 20) / 5) * i;
-        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - 12, y); ctx.stroke();
-        // Left dot
-        ctx.fillStyle = 'rgba(148,163,184,0.5)';
-        ctx.beginPath(); ctx.arc(14, y, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - 10, y); ctx.stroke();
       }
       ctx.setLineDash([]);
-      // Bottom dots
-      for (let i = 0; i < 6; i++) {
-        const x = padL + ((w - padL - 24) / 5) * i;
-        ctx.fillStyle = 'rgba(148,163,184,0.5)';
-        ctx.beginPath(); ctx.arc(x, h - 12, 2.5, 0, Math.PI * 2); ctx.fill();
-      }
-
-      // Draw curved flight trajectory & orange plane
       if (skyPhase === 'flying' || skyPhase === 'crashed') {
-        const progress = Math.min(1, skyFlightTime / 8);
-        const startX = padL;
-        const startY = h - padB;
-        const endX = startX + (w - padL - 100) * Math.pow(progress, 0.85);
-        const endY = startY - (h - padB - 70) * Math.pow(progress, 1.35);
-
-        // Filled subtle glow under curve
-        const grad = ctx.createLinearGradient(0, endY, 0, startY);
-        grad.addColorStop(0, skyPhase === 'crashed' ? 'rgba(244,63,94,0.22)' : 'rgba(245,158,11,0.22)');
-        grad.addColorStop(1, 'rgba(245,158,11,0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(startX, startY);
-        ctx.quadraticCurveTo(startX + (endX - startX) * 0.55, startY, endX, endY);
-        ctx.lineTo(endX, startY);
-        ctx.closePath();
-        ctx.fill();
-
-        // Glowing yellow/orange curve line
+        const p = Math.min(1, skyFlightTime / 8);
+        const sx = padL, sy = h - padB;
+        const ex = sx + (w - padL - 90) * Math.pow(p, 0.85);
+        const ey = sy - (h - padB - 65) * Math.pow(p, 1.35);
         ctx.strokeStyle = skyPhase === 'crashed' ? '#f43f5e' : '#fbbf24';
-        ctx.lineWidth = 4;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(startX, startY);
-        ctx.quadraticCurveTo(startX + (endX - startX) * 0.55, startY, endX, endY);
-        ctx.stroke();
-
-        // Draw Plane or Explosion
-        ctx.save();
-        ctx.translate(endX, endY);
-        if (skyPhase === 'crashed') {
-          ctx.font = '32px sans-serif';
-          ctx.fillText('💥', -16, 12);
-        } else {
+        ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(sx + (ex - sx) * 0.55, sy, ex, ey); ctx.stroke();
+        ctx.save(); ctx.translate(ex, ey);
+        if (skyPhase === 'crashed') { ctx.font = '30px sans-serif'; ctx.fillText('💥', -15, 10); }
+        else {
           ctx.rotate(-0.35);
-          // Glow
-          ctx.fillStyle = 'rgba(251, 146, 60, 0.35)';
-          ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
-          // Plane body
-          ctx.fillStyle = '#fb923c';
-          ctx.beginPath();
-          ctx.moveTo(-18, -4); ctx.lineTo(14, -7); ctx.lineTo(22, 0); ctx.lineTo(14, 7); ctx.lineTo(-18, 5);
-          ctx.closePath(); ctx.fill();
-          // Wing
-          ctx.fillStyle = '#facc15';
-          ctx.beginPath();
-          ctx.moveTo(-4, -3); ctx.lineTo(6, -15); ctx.lineTo(10, -3);
-          ctx.closePath(); ctx.fill();
-          // Propeller
-          ctx.strokeStyle = '#fff';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(23, -10); ctx.lineTo(23, 10); ctx.stroke();
+          ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.moveTo(-18, -4); ctx.lineTo(14, -7); ctx.lineTo(22, 0); ctx.lineTo(14, 7); ctx.lineTo(-18, 5); ctx.fill();
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(-4, -3); ctx.lineTo(6, -15); ctx.lineTo(10, -3); ctx.fill();
         }
         ctx.restore();
       }
     }
 
+    function skyCashOut() {
+      if (!skyHasBet || skyCashed || skyPhase !== 'flying') return;
+      const win = state.skyBet * skyMult;
+      state.usd += win; skyCashed = true; syncBalances();
+      toast(`Cashed out $${win.toFixed(2)} at ${skyMult.toFixed(2)}x!`, 'success');
+    }
+
     function skyTick(ts) {
       if (!skyLastTs) skyLastTs = ts;
-      const dt = Math.min(0.1, (ts - skyLastTs) / 1000);
-      skyLastTs = ts;
-
-      if (state.activeScreen === 'crash') {
+      const dt = Math.min(0.1, (ts - skyLastTs) / 1000); skyLastTs = ts;
+      if (state.screen === 'crash') {
+        const btn = document.getElementById('skyActionBtn');
+        const stTxt = document.getElementById('skyStatusText');
+        const mDisp = document.getElementById('skyMultiplierDisplay');
         if (skyPhase === 'waiting') {
           skyCountdown -= dt;
+          stTxt.textContent = `STARTING ${Math.max(0, skyCountdown).toFixed(1)}s`;
+          mDisp.textContent = '1.00x'; mDisp.className = 'absolute bottom-4 right-5 text-4xl sm:text-6xl font-black text-slate-300 tabular-nums';
+          btn.textContent = skyQueued ? 'CANCEL BET' : 'BET NEXT ROUND';
           if (skyCountdown <= 0) {
-            skyPhase = 'flying';
-            skyMult = 1.00;
-            skyFlightTime = 0;
-            skyCrashPoint = +(1.12 + Math.pow(Math.random(), 2.1) * 11).toFixed(2);
-            skyHasBet = skyQueuedBet;
-            skyQueuedBet = false;
-            skyCashedOut = false;
+            skyPhase = 'flying'; skyMult = 1.00; skyFlightTime = 0; skyCrashPt = +(1.15 + Math.pow(Math.random(), 2.0) * 10).toFixed(2);
+            skyHasBet = skyQueued; skyQueued = false; skyCashed = false;
           }
         } else if (skyPhase === 'flying') {
-          skyFlightTime += dt;
-          skyMult = +(1.00 + Math.pow(skyFlightTime, 1.45) * 0.42).toFixed(2);
-
-          // Auto Cash-Out check
-          const autoOn = document.getElementById('skyAutoToggle').checked;
-          const autoVal = parseFloat(document.getElementById('skyAutoInput').value) || 2.0;
-          if (skyHasBet && !skyCashedOut && autoOn && skyMult >= autoVal && skyMult < skyCrashPoint) {
-            executeSkyCashOut();
+          skyFlightTime += dt; skyMult = +(1.00 + Math.pow(skyFlightTime, 1.45) * 0.42).toFixed(2);
+          stTxt.textContent = 'IN FLIGHT';
+          mDisp.textContent = `${skyMult.toFixed(2)}x`; mDisp.className = 'absolute bottom-4 right-5 text-4xl sm:text-6xl font-black text-white tabular-nums';
+          if (skyHasBet && !skyCashed && document.getElementById('skyAutoToggle').checked) {
+            const target = parseFloat(document.getElementById('skyAutoInput').value) || 2.0;
+            if (skyMult >= target && skyMult < skyCrashPt) skyCashOut();
           }
-
-          if (skyMult >= skyCrashPoint) {
-            skyMult = skyCrashPoint;
-            skyPhase = 'crashed';
-            skyCountdown = 2.5;
-            state.skyRecent.unshift(skyCrashPoint);
-            if (state.skyRecent.length > 10) state.skyRecent.pop();
-            renderSkyRecent();
+          btn.textContent = (skyHasBet && !skyCashed) ? `CASH OUT $${(state.skyBet * skyMult).toFixed(2)}` : (skyQueued ? 'QUEUED' : 'BET NEXT ROUND');
+          if (skyMult >= skyCrashPt) {
+            skyMult = skyCrashPt; skyPhase = 'crashed'; skyCountdown = 2.4;
+            state.skyRecent.unshift(skyCrashPt); if (state.skyRecent.length > 10) state.skyRecent.pop(); renderSkyRecent();
           }
-        } else if (skyPhase === 'crashed') {
-          skyCountdown -= dt;
-          if (skyCountdown <= 0) {
-            skyPhase = 'waiting';
-            skyCountdown = 3.5;
-          }
+        } else {
+          skyCountdown -= dt; stTxt.textContent = 'CRASHED';
+          mDisp.textContent = `${skyMult.toFixed(2)}x`; mDisp.className = 'absolute bottom-4 right-5 text-4xl sm:text-6xl font-black text-rose-500 tabular-nums';
+          btn.textContent = skyQueued ? 'QUEUED' : 'BET NEXT ROUND';
+          if (skyCountdown <= 0) { skyPhase = 'waiting'; skyCountdown = 3.0; }
         }
-        updateSkyUI();
-        drawSkyScene();
+        drawSky();
       }
       requestAnimationFrame(skyTick);
     }
 
-    function startSkyEngine() {
-      skyLoopStarted = true;
-      renderSkyRecent();
-      requestAnimationFrame(skyTick);
+    function startSkyEngine() { skyLoopStarted = true; renderSkyRecent(); requestAnimationFrame(skyTick); }
+
+    // =========================================================================
+    // 4. GAME 3: UNDER & OVER 7 LOGIC
+    // =========================================================================
+    function diceSvg(n) {
+      const pips = { 1: [[50,50]], 2: [[28,28],[72,72]], 3: [[28,28],[50,50],[72,72]], 4: [[28,28],[72,28],[28,72],[72,72]], 5: [[28,28],[72,28],[50,50],[28,72],[72,72]], 6: [[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]] };
+      return `<svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-lg"><rect x="4" y="4" width="92" height="92" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>${(pips[n]||pips[5]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8.5" fill="#18181f"/>`).join('')}</svg>`;
     }
 
-    function executeSkyCashOut() {
-      if (!skyHasBet || skyCashedOut || skyPhase !== 'flying') return;
-      const win = state.skyBet * skyMult;
-      state.skyBalance += win;
-      skyCashedOut = true;
-      showToast(`Cashed out $${win.toFixed(2)} at ${skyMult.toFixed(2)}x!`, 'success');
-      updateSkyUI();
+    function initUnderOver() {
+      const d1 = document.getElementById('uoDie1'), d2 = document.getElementById('uoDie2');
+      d1.innerHTML = diceSvg(5); d2.innerHTML = diceSvg(2);
+      const syncOdds = () => {
+        document.querySelectorAll('.uo-odds-card').forEach(b => {
+          const act = b.dataset.odds === state.uoOdds;
+          b.classList.toggle('odds-card-active', act);
+          b.querySelector('.odds-radio').style.background = act ? '#e0b857' : 'transparent';
+        });
+      };
+      syncOdds();
+      document.querySelectorAll('.uo-odds-card').forEach(b => b.addEventListener('click', () => { state.uoOdds = b.dataset.odds; syncOdds(); }));
+      document.querySelectorAll('.uo-qbet').forEach(b => b.addEventListener('click', () => {
+        const a = b.dataset.qbet;
+        if (a === 'min') state.uoStake = 100;
+        else if (a === 'x2') state.uoStake = Math.min(state.khr, state.uoStake * 2);
+        else if (a === 'half') state.uoStake = Math.max(100, Math.floor(state.uoStake / 2));
+        else if (a === 'max') state.uoStake = state.khr;
+        document.getElementById('uoStakeInput').value = state.uoStake;
+      }));
+      let rolling = false;
+      const play = () => {
+        if (rolling) return;
+        state.uoStake = Math.max(100, parseInt(document.getElementById('uoStakeInput').value, 10) || 1000);
+        if (state.uoStake > state.khr) { toast('Not enough KHR! Reset balance.', 'error'); return; }
+        state.khr -= state.uoStake; syncBalances(); rolling = true;
+        d1.classList.add('dice-rolling'); d2.classList.add('dice-rolling');
+        setTimeout(() => {
+          const v1 = Math.floor(Math.random()*6)+1, v2 = Math.floor(Math.random()*6)+1, sum = v1+v2;
+          d1.classList.remove('dice-rolling'); d2.classList.remove('dice-rolling');
+          d1.innerHTML = diceSvg(v1); d2.innerHTML = diceSvg(v2);
+          let m = 0;
+          if (state.uoOdds === 'over' && sum > 7) m = 2.3;
+          if (state.uoOdds === 'equal' && sum === 7) m = 5.8;
+          if (state.uoOdds === 'under' && sum < 7) m = 2.3;
+          const banner = document.getElementById('uoResultBanner');
+          if (m > 0) {
+            const win = Math.round(state.uoStake * m); state.khr += win; syncBalances();
+            banner.textContent = `Sum ${sum}! Won +${win.toLocaleString('en-US')} KHR`; banner.className = 'text-center text-xs font-black text-emerald-400';
+            toast(`Won +${win.toLocaleString('en-US')} KHR!`, 'success');
+          } else { banner.textContent = `Sum ${sum}. Try again!`; banner.className = 'text-center text-xs font-bold text-rose-400'; }
+          rolling = false;
+        }, 480);
+      };
+      document.getElementById('uoPlayBtn').addEventListener('click', play);
+      document.getElementById('uoRepeatBtn').addEventListener('click', play);
+      document.getElementById('uoResetBtn').addEventListener('click', () => { state.khr = 50000; syncBalances(); toast('KHR Reset to 50,000', 'info'); });
+      document.getElementById('uoCoinsBtn').addEventListener('click', () => { state.uoStake = 5000; document.getElementById('uoStakeInput').value = 5000; });
+      document.getElementById('uoHelpBtn').addEventListener('click', () => openModal('Under and Over 7 Rules', `<p>Predict the sum of two dice: <strong>Over 7 (x2.3)</strong>, <strong>Equal 7 (x5.8)</strong>, or <strong>Under 7 (x2.3)</strong>.</p>`));
     }
 
     // =========================================================================
-    // 6. BOOTSTRAP & EVENT LISTENERS
+    // 5. SHARED 5x3 SLOT ENGINE (Midgard, Las Vegas, Burning Hot, Western)
+    // =========================================================================
+    function buildSlotGrid(containerId, symbols, bgClass) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = Array.from({ length: 15 }).map(() => {
+        const s = symbols[Math.floor(Math.random() * symbols.length)];
+        return `<div class="slot-cell h-14 sm:h-16 rounded-lg ${bgClass} flex items-center justify-center text-2xl sm:text-3xl shadow-inner select-none">${s}</div>`;
+      }).join('');
+    }
+
+    function spinSlot(containerId, symbols, stake, statusId, onWin) {
+      if (stake > state.usd) { toast('Not enough USD! Tap Reset.', 'error'); return; }
+      state.usd -= stake; syncBalances();
+      const cells = document.querySelectorAll(`#${containerId} .slot-cell`);
+      cells.forEach(c => c.classList.add('slot-spinning'));
+      document.getElementById(statusId).textContent = 'Spinning...';
+      setTimeout(() => {
+        const res = [];
+        cells.forEach(c => {
+          const s = symbols[Math.floor(Math.random() * symbols.length)];
+          c.textContent = s; c.classList.remove('slot-spinning'); res.push(s);
+        });
+        // Check middle row (indices 5..9) for 3+ matches
+        const mid = res.slice(5, 10);
+        const counts = {}; mid.forEach(x => counts[x] = (counts[x] || 0) + 1);
+        const maxMatch = Math.max(...Object.values(counts));
+        if (maxMatch >= 3) {
+          const mult = maxMatch === 5 ? 20 : maxMatch === 4 ? 8 : 3;
+          const win = stake * mult; state.usd += win; syncBalances();
+          document.getElementById(statusId).textContent = `WIN! ${maxMatch} matched! +$${win.toFixed(2)}`;
+          toast(`Won +$${win.toFixed(2)}!`, 'success');
+          if (onWin) onWin(win);
+        } else {
+          document.getElementById(statusId).textContent = 'No match — spin again!';
+        }
+      }, 460);
+    }
+
+    // =========================================================================
+    // 6. GAME 7: CRYSTAL 7x7 GEM MATCH
+    // =========================================================================
+    const GEMS = ['🔴', '🔵', '🟣', '🟢', '🟠', '🩵', '☀️'];
+    function renderCrystalGrid() {
+      const el = document.getElementById('crysGrid');
+      el.innerHTML = Array.from({ length: 49 }).map(() => {
+        const g = GEMS[Math.floor(Math.random() * GEMS.length)];
+        return `<div class="crys-cell aspect-square rounded-md bg-white/10 border border-white/15 flex items-center justify-center text-lg sm:text-xl select-none transition-transform">${g}</div>`;
+      }).join('');
+    }
+    function playCrystal() {
+      if (state.crysStake > state.usd) { toast('Not enough USD! Reset balance.', 'error'); return; }
+      state.usd -= state.crysStake; syncBalances();
+      const cells = [...document.querySelectorAll('#crysGrid .crys-cell')];
+      cells.forEach(c => c.classList.add('gem-pop'));
+      setTimeout(() => {
+        let suns = 0;
+        cells.forEach(c => {
+          const g = GEMS[Math.floor(Math.random() * GEMS.length)];
+          if (g === '☀️') suns++;
+          c.textContent = g; c.classList.remove('gem-pop');
+        });
+        if (suns >= 6) {
+          const win = state.crysStake * (suns >= 9 ? 5 : 2.5);
+          state.usd += win; syncBalances();
+          document.getElementById('crysStatus').textContent = `CASCADE WIN! ${suns} WILD Suns! +$${win.toFixed(2)}`;
+          toast(`Crystal Win +$${win.toFixed(2)}!`, 'gold');
+        } else {
+          document.getElementById('crysStatus').textContent = `Matched ${suns} WILD Suns. Play again!`;
+        }
+      }, 280);
+    }
+
+    // =========================================================================
+    // 7. BOOTSTRAP ALL LISTENERS
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      // Initial Lobby Render
-      renderLobbyGames();
-      document.getElementById('uoDie1').innerHTML = createDiceSVG(5);
-      document.getElementById('uoDie2').innerHTML = createDiceSVG(2);
-      updateUoUI();
+      renderLobby(); syncBalances();
+      initSanta(); initUnderOver();
 
-      // View Toggle
+      // Init 5x3 Slots
+      const MID_SYMS = ['🪨', '🍺', '🧟', '🛡️', '👁️', '🧔', '🔥', '🪙', '💀'];
+      const VEGAS_SYMS = ['⌚', '🎡', '🎀', '🃏', '🥃', '🧲', '🔴'];
+      const BURN_SYMS = ['7️⃣', '🍎', '🍐', '🍌', '🍍', '🍒', '🍇'];
+      const WEST_SYMS = ['💀', '🥃', '🤠', '⭐', '🧨', '🛞', '🧲', '💰'];
+      buildSlotGrid('midGrid', MID_SYMS, 'bg-[#2a211d] border border-[#4d3726]');
+      buildSlotGrid('vegasGrid', VEGAS_SYMS, 'bg-teal-900/70 border border-emerald-400/30');
+      buildSlotGrid('burnGrid', BURN_SYMS, 'bg-[#261a24] border border-orange-500/30');
+      buildSlotGrid('westGrid', WEST_SYMS, 'bg-[#1a110b] border border-[#6e4222]');
+      renderCrystalGrid();
+
+      // Global Navigation & Preview
       document.getElementById('toggleDesktopBtn').addEventListener('click', () => setMobilePreview(false));
       document.getElementById('toggleMobileBtn').addEventListener('click', () => setMobilePreview(true));
+      document.querySelectorAll('[data-back-lobby]').forEach(b => b.addEventListener('click', () => showScreen('lobby')));
+      document.getElementById('headerResetUsd').addEventListener('click', () => { state.usd = 1000; syncBalances(); toast('USD reset to $1,000.00', 'success'); });
+      document.getElementById('headerResetKhr').addEventListener('click', () => { state.khr = 50000; syncBalances(); toast('KHR reset to 50,000', 'success'); });
 
-      // Back to Lobby buttons
-      document.querySelectorAll('[data-back-lobby]').forEach(btn => btn.addEventListener('click', () => showScreen('lobby')));
+      document.querySelectorAll('.nav-btn-desktop, .nav-btn-mobile').forEach(btn => btn.addEventListener('click', () => {
+        const nav = btn.dataset.nav;
+        document.getElementById('lobbyGamesSec').classList.toggle('hidden', nav === 'bonuses' || nav === 'cashback');
+        document.getElementById('lobbyCatRow').classList.toggle('hidden', nav === 'bonuses' || nav === 'cashback');
+        document.getElementById('lobbyBonusesSec').classList.toggle('hidden', nav !== 'bonuses');
+        document.getElementById('lobbyCashbackSec').classList.toggle('hidden', nav !== 'cashback');
+        state.cat = nav === 'favorites' ? 'Favorites' : 'All'; renderLobby();
+      }));
 
-      // Lobby Navigation
-      document.querySelectorAll('.nav-btn-desktop, .nav-btn-mobile').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const nav = btn.dataset.nav;
-          document.getElementById('lobbyGamesSection').classList.toggle('hidden', nav === 'bonuses' || nav === 'cashback');
-          document.getElementById('lobbyCategoryRow').classList.toggle('hidden', nav === 'bonuses' || nav === 'cashback');
-          document.getElementById('lobbyBonusesSection').classList.toggle('hidden', nav !== 'bonuses');
-          document.getElementById('lobbyCashbackSection').classList.toggle('hidden', nav !== 'cashback');
-          if (nav === 'favorites') state.activeCat = 'Favorites';
-          else if (nav === 'all') state.activeCat = 'All';
-          renderLobbyGames();
-        });
-      });
-
-      // Lobby Category Pills
-      document.querySelectorAll('.cat-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-          state.activeCat = pill.dataset.cat;
-          document.querySelectorAll('.cat-pill').forEach(p => {
-            p.className = p.dataset.cat === state.activeCat
-              ? 'cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-blue-600 text-white shadow'
-              : 'cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#1a1d33] text-slate-300 border border-slate-700/80 hover:text-white';
-          });
-          renderLobbyGames();
-        });
-      });
+      document.querySelectorAll('.cat-pill').forEach(p => p.addEventListener('click', () => {
+        state.cat = p.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach(x => x.className = x.dataset.cat === state.cat
+          ? 'cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-blue-600 text-white shadow'
+          : 'cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#161a30] text-slate-300 border border-slate-700/80');
+        renderLobby();
+      }));
 
       // Bonuses
-      document.getElementById('claimKhrBonusBtn').addEventListener('click', () => {
-        state.uoBalance += 25000; updateUoUI(); showToast('Claimed +25,000 KHR Demo!', 'gold');
-      });
-      document.getElementById('claimUsdBonusBtn').addEventListener('click', () => {
-        state.skyBalance += 500; updateSkyUI(); showToast('Claimed +$500.00 Demo!', 'success');
-      });
+      document.getElementById('claimUsdBonus').addEventListener('click', () => { state.usd += 500; syncBalances(); toast('Claimed +$500.00 Demo!', 'success'); });
+      document.getElementById('claimKhrBonus').addEventListener('click', () => { state.khr += 25000; syncBalances(); toast('Claimed +25,000 KHR Demo!', 'gold'); });
 
-      // Under & Over 7 Listeners
-      document.querySelectorAll('.uo-odds-card').forEach(btn => {
-        btn.addEventListener('click', () => { state.uoOdds = btn.dataset.odds; updateUoUI(); });
-      });
-      document.querySelectorAll('.uo-qbet').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const action = btn.dataset.qbet;
-          if (action === 'min') state.uoStake = 100;
-          else if (action === 'x2') state.uoStake = Math.min(state.uoBalance, state.uoStake * 2);
-          else if (action === 'half') state.uoStake = Math.max(100, Math.floor(state.uoStake / 2));
-          else if (action === 'max') state.uoStake = state.uoBalance;
-          updateUoUI();
-        });
-      });
-      document.getElementById('uoPlayBtn').addEventListener('click', rollUnderOver);
-      document.getElementById('uoRepeatBtn').addEventListener('click', rollUnderOver);
-      document.getElementById('uoPresetBtn').addEventListener('click', () => {
-        const presets = [500, 1000, 2000, 5000];
-        const next = presets[(presets.indexOf(state.uoStake) + 1) % presets.length];
-        state.uoStake = Math.min(state.uoBalance, next);
-        updateUoUI();
-      });
-      document.getElementById('uoResetBtn').addEventListener('click', () => {
-        state.uoBalance = 50000; updateUoUI(); showToast('Balance reset to 50,000 KHR', 'info');
-      });
-      document.getElementById('diceHelpBtn').addEventListener('click', () => {
-        openModal('Under and Over 7 — Rules', `
-          <p>Roll two dice and predict the sum:</p>
-          <ul class="list-disc pl-4 space-y-1 text-slate-200">
-            <li><strong>Over 7 (x 2.3):</strong> Total is 8–12.</li>
-            <li><strong>Equal 7 (x 5.8):</strong> Total is exactly 7.</li>
-            <li><strong>Under 7 (x 2.3):</strong> Total is 2–6.</li>
-          </ul>
-          <p class="text-[11px] text-amber-300">Demo mode uses virtual KHR only.</p>
-        `);
-      });
-
-      // SkyMultiplier Listeners
-      document.getElementById('skyBetMinus').addEventListener('click', () => {
-        state.skyBet = Math.max(1, state.skyBet - 5);
-        document.getElementById('skyBetInput').value = state.skyBet.toFixed(2);
-      });
-      document.getElementById('skyBetPlus').addEventListener('click', () => {
-        state.skyBet = Math.min(state.skyBalance, state.skyBet + 5);
-        document.getElementById('skyBetInput').value = state.skyBet.toFixed(2);
-      });
+      // Crash controls
+      document.getElementById('skyBetMinus').addEventListener('click', () => { state.skyBet = Math.max(1, state.skyBet - 5); document.getElementById('skyBetInput').value = state.skyBet.toFixed(2); });
+      document.getElementById('skyBetPlus').addEventListener('click', () => { state.skyBet = Math.min(state.usd, state.skyBet + 5); document.getElementById('skyBetInput').value = state.skyBet.toFixed(2); });
+      document.getElementById('skyResetBtn').addEventListener('click', () => { state.usd = 1000; syncBalances(); toast('Balance reset to $1,000.00', 'info'); });
       document.getElementById('skyActionBtn').addEventListener('click', () => {
         state.skyBet = Math.max(1, parseFloat(document.getElementById('skyBetInput').value) || 10);
-        if (skyPhase === 'flying' && skyHasBet && !skyCashedOut) {
-          executeSkyCashOut();
-        } else if (skyQueuedBet) {
-          skyQueuedBet = false;
-          state.skyBalance += state.skyBet;
-          showToast('Queued bet cancelled', 'info');
-        } else {
-          if (state.skyBet > state.skyBalance) {
-            showToast('Insufficient USD balance. Tap Reset!', 'error');
-            return;
-          }
-          state.skyBalance -= state.skyBet;
-          skyQueuedBet = true;
-          showToast(`Bet $${state.skyBet.toFixed(2)} queued!`, 'info');
+        if (skyPhase === 'flying' && skyHasBet && !skyCashed) skyCashOut();
+        else if (skyQueued) { skyQueued = false; state.usd += state.skyBet; syncBalances(); }
+        else {
+          if (state.skyBet > state.usd) { toast('Not enough USD!', 'error'); return; }
+          state.usd -= state.skyBet; skyQueued = true; syncBalances(); toast(`Queued $${state.skyBet.toFixed(2)}!`, 'info');
         }
-        updateSkyUI();
       });
-      document.getElementById('skyResetBtn').addEventListener('click', () => {
-        state.skyBalance = 1000.00; updateSkyUI(); showToast('Balance reset to $1,000.00', 'info');
+      document.getElementById('skyTcBtn').addEventListener('click', () => openModal('SkyMultiplier T&C', `<p>Virtual demo crash game. Cash out before the glowing orange plane crashes!</p>`));
+      document.getElementById('skyHistoryBtn').addEventListener('click', () => openModal('Recent Flights', `<div class="flex flex-wrap gap-2">${state.skyRecent.map(m => `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-amber-300">${m.toFixed(2)}x</span>`).join('')}</div>`));
+
+      // Midgard controls
+      document.querySelectorAll('[data-midbet]').forEach(b => b.addEventListener('click', () => {
+        state.midStake = Math.max(0.5, state.midStake + parseFloat(b.dataset.midbet));
+        document.getElementById('midStakeText').textContent = `$${state.midStake.toFixed(2)}`;
+      }));
+      document.getElementById('midPlayBtn').addEventListener('click', () => spinSlot('midGrid', MID_SYMS, state.midStake, 'midStatus'));
+      document.getElementById('midTurboBtn').addEventListener('click', () => spinSlot('midGrid', MID_SYMS, state.midStake, 'midStatus'));
+      document.getElementById('midAutoBtn').addEventListener('click', () => spinSlot('midGrid', MID_SYMS, state.midStake, 'midStatus'));
+
+      // Las Vegas controls
+      document.querySelectorAll('.vegas-line').forEach(b => b.addEventListener('click', () => {
+        state.vegasLine = parseInt(b.dataset.vline, 10);
+        document.querySelectorAll('.vegas-line').forEach(x => x.className = parseInt(x.dataset.vline, 10) === state.vegasLine ? 'vegas-line w-7 h-7 rounded-full bg-emerald-400 text-emerald-950 font-black text-xs' : 'vegas-line w-7 h-7 rounded-full bg-emerald-900 text-emerald-200 font-black text-xs border border-emerald-400/50');
+      }));
+      document.querySelectorAll('.vegas-q').forEach(b => b.addEventListener('click', () => {
+        const a = b.dataset.vq;
+        if (a === 'min') state.vegasStake = 0.5;
+        else if (a === 'x2') state.vegasStake = Math.min(state.usd, state.vegasStake * 2);
+        else if (a === 'half') state.vegasStake = Math.max(0.5, state.vegasStake / 2);
+        else if (a === 'max') state.vegasStake = Math.min(50, state.usd);
+        document.getElementById('vegasStakeText').textContent = `$${state.vegasStake.toFixed(2)}`;
+      }));
+      document.getElementById('vegasPlayBtn').addEventListener('click', () => spinSlot('vegasGrid', VEGAS_SYMS, state.vegasStake, 'vegasStatus'));
+
+      // Burning Hot controls
+      document.getElementById('burnBetBtn').addEventListener('click', () => {
+        state.burnStake = state.burnStake >= 5 ? 0.5 : state.burnStake + 0.5;
+        document.getElementById('burnStakeText').textContent = `$${state.burnStake.toFixed(2)}`;
       });
-      document.getElementById('skyTcBtn').addEventListener('click', () => {
-        openModal('SkyMultiplier — T&C', `<p>Place a demo USD bet before takeoff and cash out before the plane crashes. Use <strong>Auto Cash-Out</strong> to lock in a target multiplier automatically. All funds are virtual demo credits.</p>`);
-      });
-      document.getElementById('skyHistoryBtn').addEventListener('click', () => {
-        openModal('Recent Flight History', `
-          <div class="flex flex-wrap gap-2">
-            ${state.skyRecent.map(m => `<span class="px-3 py-1 rounded-full text-xs font-bold ${m >= 10 ? 'bg-amber-500/25 text-amber-300' : m >= 2 ? 'bg-purple-500/20 text-purple-300' : 'bg-sky-500/20 text-sky-300'}">${m.toFixed(2)}x</span>`).join('')}
-          </div>
-        `);
+      document.getElementById('burnPlayBtn').addEventListener('click', () => spinSlot('burnGrid', BURN_SYMS, state.burnStake, 'burnStatus'));
+      document.getElementById('burnAutoBtn').addEventListener('click', () => spinSlot('burnGrid', BURN_SYMS, state.burnStake, 'burnStatus'));
+
+      // Crystal controls
+      document.querySelectorAll('.crys-q').forEach(b => b.addEventListener('click', () => {
+        const a = b.dataset.cq;
+        if (a === 'min') state.crysStake = 0.5;
+        else if (a === 'x2') state.crysStake = Math.min(state.usd, state.crysStake * 2);
+        else if (a === 'half') state.crysStake = Math.max(0.5, state.crysStake / 2);
+        else if (a === 'max') state.crysStake = Math.min(50, state.usd);
+        document.getElementById('crysStakeText').textContent = `$${state.crysStake.toFixed(2)}`;
+      }));
+      document.getElementById('crysPlayBtn').addEventListener('click', playCrystal);
+      document.getElementById('crysAutoBtn').addEventListener('click', playCrystal);
+
+      // Western controls
+      document.getElementById('westStakeMinus').addEventListener('click', () => { state.westMult = Math.max(1, state.westMult - 1); document.getElementById('westStakeMult').textContent = state.westMult; document.getElementById('westStakeText').textContent = `$${state.westMult.toFixed(2)} USD`; });
+      document.getElementById('westStakePlus').addEventListener('click', () => { state.westMult = Math.min(20, state.westMult + 1); document.getElementById('westStakeMult').textContent = state.westMult; document.getElementById('westStakeText').textContent = `$${state.westMult.toFixed(2)} USD`; });
+      document.getElementById('westPlayBtn').addEventListener('click', () => {
+        spinSlot('westGrid', WEST_SYMS, state.westMult, 'westStatus', () => {
+          state.westJackpot += 1.25;
+          document.getElementById('westJackpot').textContent = state.westJackpot.toFixed(2);
+        });
       });
 
-      // Modal close
-      document.getElementById('infoModalClose').addEventListener('click', closeModal);
-      document.getElementById('infoModal').addEventListener('click', (e) => { if (e.target.id === 'infoModal') closeModal(); });
-      window.addEventListener('resize', () => { if (state.activeScreen === 'crash') resizeSkyCanvas(); });
+      // Modal close & resize
+      document.getElementById('infoModalClose').addEventListener('click', () => document.getElementById('infoModal').classList.add('hidden'));
+      document.getElementById('infoModal').addEventListener('click', e => { if (e.target.id === 'infoModal') document.getElementById('infoModal').classList.add('hidden'); });
+      window.addEventListener('resize', () => { if (state.screen === 'crash') resizeSkyCanvas(); });
     });
   </script>
 </body>
